@@ -12,6 +12,7 @@ export interface AuthOperationContext {
     options?: { readonly clearExpiredSession?: boolean; readonly sessionCommit?: number },
   ) => Promise<AuthResult<AuthSession>>;
   readonly invalidateSessionCommit: () => void;
+  readonly isSessionCommitCurrent: (candidate: number | undefined) => boolean;
   readonly persistSessionSafely: (
     session: AuthSession | null,
     expectedSessionCommit?: number,
@@ -46,6 +47,7 @@ export function createAuthOperationContext(
     setProtectedSessionPersistence: sessionPersistence.setProtectedSessionPersistence,
     handleSessionResponse: createSessionResponseHandler(persistSessionSafely),
     invalidateSessionCommit: sessionPersistence.invalidateSessionCommit,
+    isSessionCommitCurrent: sessionPersistence.isSessionCommitCurrent,
   };
 }
 
@@ -56,6 +58,7 @@ function createSessionPersistence(config: RequiredSupabaseAuthConfig) {
   let sessionLoaded = false;
   let protectedSessionPersistence: ((session: AuthSession | null) => Promise<boolean>) | undefined;
   const captureSessionCommit = () => sessionCommit;
+  const isCurrent = (value?: number) => value === undefined || value === sessionCommit;
   const invalidateSessionCommit = () => {
     sessionCommit += 1;
   };
@@ -79,6 +82,7 @@ function createSessionPersistence(config: RequiredSupabaseAuthConfig) {
   return {
     captureSessionCommit,
     invalidateSessionCommit,
+    isSessionCommitCurrent: isCurrent,
     persistSession,
     replaceSession,
     setProtectedSessionPersistence: (

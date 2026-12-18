@@ -48,10 +48,13 @@ export function createRefreshSessionOperation(
       const response = await context.request('token?grant_type=refresh_token', {
         body: { refresh_token: session.data.refreshToken },
       });
-      return await context.handleSessionResponse(response, {
+      const refreshed = await context.handleSessionResponse(response, {
         clearExpiredSession: true,
         sessionCommit,
       });
+      return refreshed.ok && !context.isSessionCommitCurrent(sessionCommit)
+        ? { ok: true, data: null }
+        : refreshed;
     } catch (error) {
       return { ok: false, error: mapNetworkError(error) };
     }

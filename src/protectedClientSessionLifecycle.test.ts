@@ -195,7 +195,7 @@ it('does not reattach a delayed AuthPort refresh after suspension', async () => 
   expect(await lifecycle.suspend()).toEqual({ status: 'suspended' });
   deferred.resolve(sessionResponse('account-a', 'rotated'));
 
-  expect((await refresh).ok).toBe(true);
+  expect(await refresh).toEqual({ ok: true, data: null });
   expect(await adapter.getSession()).toEqual({ ok: true, data: null });
   expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(true);
 });
@@ -217,7 +217,7 @@ it('does not reattach or retain a delayed AuthPort refresh after clearing', asyn
   expect(await lifecycle.clear({ reason: 'sign_out' })).toEqual({ status: 'cleared' });
   deferred.resolve(sessionResponse('account-a', 'rotated'));
 
-  expect((await refresh).ok).toBe(true);
+  expect(await refresh).toEqual({ ok: true, data: null });
   expect(await adapter.getSession()).toEqual({ ok: true, data: null });
   expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
 });
