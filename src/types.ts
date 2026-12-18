@@ -1,4 +1,5 @@
 import type { ServerCallerAuthenticationPort } from '@ankhorage/auth';
+import type { ProtectedClientSessionLifecycleDependencies } from '@ankhorage/auth';
 import type {
   AuthOAuthErrorCode,
   AuthOAuthErrorStage,
@@ -78,6 +79,8 @@ export interface SupabaseAuthConfig {
   oauthRandomBytes?: SupabaseAuthRandomBytes;
   profileVerification?: SupabaseAuthProfileVerificationConfig;
   onOAuthLifecycleEvent?: SupabaseOAuthLifecycleObserver;
+  /** Enables authenticated protected-session persistence through the host-owned protected store. */
+  protectedClientSession?: ProtectedClientSessionLifecycleDependencies;
 }
 
 /** Configure server-side verification without browser storage or application-specific state. */

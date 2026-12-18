@@ -26,6 +26,7 @@ export interface RequiredSupabaseAuthConfig {
   readonly oauthRandomBytes?: SupabaseAuthRandomBytes;
   readonly profileVerification?: SupabaseAuthProfileVerificationConfig;
   readonly onOAuthLifecycleEvent?: SupabaseOAuthLifecycleObserver;
+  readonly protectedClientSession?: SupabaseAuthConfig['protectedClientSession'];
 }
 
 export function validateSupabaseAuthConfig(config: SupabaseAuthConfig): RequiredSupabaseAuthConfig {
@@ -51,6 +52,7 @@ export function validateSupabaseAuthConfig(config: SupabaseAuthConfig): Required
         ? undefined
         : normalizeSupabaseAuthProfileVerificationConfig(config.profileVerification),
     onOAuthLifecycleEvent: config.onOAuthLifecycleEvent,
+    protectedClientSession: config.protectedClientSession,
   };
 }
 

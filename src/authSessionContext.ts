@@ -12,6 +12,10 @@ export interface AuthOperationContext {
   ) => Promise<AuthResult<AuthSession>>;
   readonly persistSessionSafely: (session: AuthSession | null) => Promise<AuthAdapterError | null>;
   readonly readStoredSession: () => Promise<AuthSession | null>;
+  readonly replaceSession: (session: AuthSession | null) => void;
+  readonly setProtectedSessionPersistence: (
+    persistence: (session: AuthSession | null) => Promise<void>,
+  ) => void;
   readonly request: (path: string, options?: AuthRequestOptions) => Promise<Response>;
 }
 
@@ -24,35 +28,64 @@ interface AuthRequestOptions {
 export function createAuthOperationContext(
   config: RequiredSupabaseAuthConfig,
 ): AuthOperationContext {
-  let currentSession: AuthSession | null = null;
-  let sessionLoaded = false;
-  const persistSession = async (session: AuthSession | null): Promise<void> => {
-    if (config.storage !== undefined) {
-      if (session === null) await config.storage.removeItem(config.storageKey);
-      else await config.storage.setItem(config.storageKey, JSON.stringify(session));
-    }
-    currentSession = session;
-    sessionLoaded = true;
-  };
-  const persistSessionSafely = createSafeSessionPersistence(persistSession);
-  const readStoredSession = async (): Promise<AuthSession | null> => {
-    if (sessionLoaded) return currentSession;
-    sessionLoaded = true;
-    if (config.storage === undefined) return null;
-    currentSession = parseStoredSession(await config.storage.getItem(config.storageKey));
-    if (!isAuthSessionExpired(currentSession)) return currentSession;
-    currentSession = null;
-    await config.storage.removeItem(config.storageKey);
-    return null;
-  };
+  const sessionPersistence = createSessionPersistence(config);
+  const persistSessionSafely = createSafeSessionPersistence(sessionPersistence.persistSession);
   const request = createAuthRequest(config);
   return {
     config,
     request,
     persistSessionSafely,
-    readStoredSession,
+    readStoredSession: sessionPersistence.readStoredSession,
+    replaceSession: sessionPersistence.replaceSession,
+    setProtectedSessionPersistence: sessionPersistence.setProtectedSessionPersistence,
     handleSessionResponse: createSessionResponseHandler(persistSessionSafely),
   };
+}
+
+/*** Keep paired session state in memory and select ordinary or protected persistence explicitly. */
+function createSessionPersistence(config: RequiredSupabaseAuthConfig) {
+  let currentSession: AuthSession | null = null;
+  let sessionLoaded = false;
+  let protectedSessionPersistence: ((session: AuthSession | null) => Promise<void>) | undefined;
+  const replaceSession = (session: AuthSession | null) => {
+    currentSession = session;
+    sessionLoaded = true;
+  };
+  const persistSession = async (session: AuthSession | null): Promise<void> => {
+    if (session === null) replaceSession(null);
+    if (protectedSessionPersistence !== undefined) await protectedSessionPersistence(session);
+    else await persistOrdinarySession(config, session);
+    if (session !== null) replaceSession(session);
+  };
+  return {
+    persistSession,
+    replaceSession,
+    setProtectedSessionPersistence: (
+      persistence: (session: AuthSession | null) => Promise<void>,
+    ) => {
+      protectedSessionPersistence = persistence;
+    },
+    readStoredSession: async (): Promise<AuthSession | null> => {
+      if (sessionLoaded) return currentSession;
+      sessionLoaded = true;
+      if (config.protectedClientSession !== undefined || config.storage === undefined) return null;
+      currentSession = parseStoredSession(await config.storage.getItem(config.storageKey));
+      if (!isAuthSessionExpired(currentSession)) return currentSession;
+      currentSession = null;
+      await config.storage.removeItem(config.storageKey);
+      return null;
+    },
+  };
+}
+
+/*** Persist ordinary sessions only when protected-session mode is not configured. */
+async function persistOrdinarySession(
+  config: RequiredSupabaseAuthConfig,
+  session: AuthSession | null,
+): Promise<void> {
+  if (config.protectedClientSession !== undefined || config.storage === undefined) return;
+  if (session === null) await config.storage.removeItem(config.storageKey);
+  else await config.storage.setItem(config.storageKey, JSON.stringify(session));
 }
 
 function createAuthRequest(config: RequiredSupabaseAuthConfig) {
