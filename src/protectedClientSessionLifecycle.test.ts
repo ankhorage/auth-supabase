@@ -8,6 +8,10 @@ import {
   createMemoryStorage,
   jsonResponse,
 } from './createSupabaseAuthAdapter.support.test.js';
+import {
+  createDeferredFetch,
+  createProtectedStore,
+} from './protectedClientSessionLifecycle.support.test.js';
 
 const PROTECTED_SESSION_KEY = 'ankhorage.supabase-auth.protected-session';
 
@@ -174,6 +178,102 @@ it('does not attach or persist a restore that completes after clearing', async (
   expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
 });
 
+it('does not reattach a delayed AuthPort refresh after suspension', async () => {
+  const protectedStore = createProtectedStore();
+  const deferred = createDeferredRefreshFetch(sessionResponse('account-a'));
+  const adapter = createAdapter(protectedStore.store, createMemoryStorage(), [], deferred.fetch);
+  const lifecycle = requireLifecycle(adapter);
+
+  await adapter.signIn({
+    identifier: { kind: 'email', value: 'account@example.com' },
+    password: 'password',
+  });
+  await lifecycle.optIn({ accountId: 'account-a' });
+  const refresh = adapter.refreshSession();
+
+  await deferred.started;
+  expect(await lifecycle.suspend()).toEqual({ status: 'suspended' });
+  deferred.resolve(sessionResponse('account-a', 'rotated'));
+
+  expect((await refresh).ok).toBe(true);
+  expect(await adapter.getSession()).toEqual({ ok: true, data: null });
+  expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(true);
+});
+
+it('does not reattach or retain a delayed AuthPort refresh after clearing', async () => {
+  const protectedStore = createProtectedStore();
+  const deferred = createDeferredRefreshFetch(sessionResponse('account-a'));
+  const adapter = createAdapter(protectedStore.store, createMemoryStorage(), [], deferred.fetch);
+  const lifecycle = requireLifecycle(adapter);
+
+  await adapter.signIn({
+    identifier: { kind: 'email', value: 'account@example.com' },
+    password: 'password',
+  });
+  await lifecycle.optIn({ accountId: 'account-a' });
+  const refresh = adapter.refreshSession();
+
+  await deferred.started;
+  expect(await lifecycle.clear({ reason: 'sign_out' })).toEqual({ status: 'cleared' });
+  deferred.resolve(sessionResponse('account-a', 'rotated'));
+
+  expect((await refresh).ok).toBe(true);
+  expect(await adapter.getSession()).toEqual({ ok: true, data: null });
+  expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
+});
+
+it('preserves a credential when suspension interrupts its protected-store write', async () => {
+  const protectedStore = createProtectedStore(
+    {
+      [PROTECTED_SESSION_KEY]: JSON.stringify({
+        accountId: 'account-a',
+        refreshToken: 'refresh-a',
+      }),
+    },
+    'required',
+    { deferWrite: true },
+  );
+  const adapter = createAdapter(protectedStore.store, createMemoryStorage(), [
+    sessionResponse('account-a'),
+  ]);
+  const lifecycle = requireLifecycle(adapter);
+  const restore = lifecycle.restore({ interaction: 'foreground' });
+
+  await protectedStore.writeStarted;
+  expect(await lifecycle.suspend()).toEqual({ status: 'suspended' });
+  protectedStore.resolveWrite();
+
+  expect(await restore).toEqual({ status: 'cancelled' });
+  expect(await adapter.getSession()).toEqual({ ok: true, data: null });
+  expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(true);
+});
+
+it('removes a credential when clearing interrupts its protected-store write', async () => {
+  const protectedStore = createProtectedStore(
+    {
+      [PROTECTED_SESSION_KEY]: JSON.stringify({
+        accountId: 'account-a',
+        refreshToken: 'refresh-a',
+      }),
+    },
+    'required',
+    { deferWrite: true },
+  );
+  const adapter = createAdapter(protectedStore.store, createMemoryStorage(), [
+    sessionResponse('account-a'),
+  ]);
+  const lifecycle = requireLifecycle(adapter);
+  const restore = lifecycle.restore({ interaction: 'foreground' });
+
+  await protectedStore.writeStarted;
+  expect(await lifecycle.clear({ reason: 'sign_out' })).toEqual({ status: 'cleared' });
+  protectedStore.resolveWrite();
+
+  expect(await restore).toEqual({ status: 'cancelled' });
+  expect(await adapter.getSession()).toEqual({ ok: true, data: null });
+  expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
+});
+
 it('fails closed for unsupported protection, unavailable reads, and rejected refreshes', async () => {
   const unsupported = createProtectedStore({}, 'not-required');
   const adapter = createAdapter(unsupported.store, createMemoryStorage(), []);
@@ -216,52 +316,19 @@ function createAdapter(
   });
 }
 
-function createDeferredFetch() {
-  const pending = Promise.withResolvers<Response>();
-  const started = Promise.withResolvers<void>();
+function createDeferredRefreshFetch(initialResponse: Response) {
+  const deferred = createDeferredFetch();
+  let calls = 0;
   return {
     fetch: Object.assign(
       () => {
-        started.resolve();
-        return pending.promise;
+        calls += 1;
+        return calls === 1 ? Promise.resolve(initialResponse) : deferred.fetch();
       },
       { preconnect: globalThis.fetch.preconnect },
     ) as typeof fetch,
-    resolve: pending.resolve,
-    started: started.promise,
-  };
-}
-
-function createProtectedStore(
-  initial: Record<string, string> = {},
-  authentication: ProtectedStorePort['protection']['authentication'] = 'required',
-  failure: { readonly read?: 'unavailable' } = {},
-) {
-  const values = new Map(Object.entries(initial));
-  let reads = 0;
-  const store: ProtectedStorePort = {
-    protection: { atRest: 'platform-protected', authentication },
-    read: (key) => {
-      reads += 1;
-      return failure.read === 'unavailable'
-        ? { ok: false, error: { code: 'unavailable', message: 'Unavailable.' } }
-        : { ok: true, data: values.get(key) };
-    },
-    write: (key, value) => {
-      values.set(key, value);
-      return { ok: true, data: undefined };
-    },
-    remove: (key) => {
-      values.delete(key);
-      return { ok: true, data: undefined };
-    },
-  };
-  return {
-    store,
-    values,
-    get reads() {
-      return reads;
-    },
+    resolve: deferred.resolve,
+    started: deferred.started,
   };
 }
 

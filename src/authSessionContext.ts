@@ -6,16 +6,21 @@ import { isAuthSessionExpired, normalizeSupabaseSession, parseStoredSession } fr
 
 export interface AuthOperationContext {
   readonly config: RequiredSupabaseAuthConfig;
+  readonly captureSessionCommit: () => number;
   readonly handleSessionResponse: (
     response: Response,
-    options?: { readonly clearExpiredSession?: boolean },
+    options?: { readonly clearExpiredSession?: boolean; readonly sessionCommit?: number },
   ) => Promise<AuthResult<AuthSession>>;
-  readonly persistSessionSafely: (session: AuthSession | null) => Promise<AuthAdapterError | null>;
+  readonly invalidateSessionCommit: () => void;
+  readonly persistSessionSafely: (
+    session: AuthSession | null,
+    expectedSessionCommit?: number,
+  ) => Promise<AuthAdapterError | null>;
   readonly readStoredSession: () => Promise<AuthSession | null>;
   readonly replaceSession: (session: AuthSession | null) => void;
   readonly request: (path: string, options?: AuthRequestOptions) => Promise<Response>;
   readonly setProtectedSessionPersistence: (
-    persistence: (session: AuthSession | null) => Promise<void>,
+    persistence: (session: AuthSession | null) => Promise<boolean>,
   ) => void;
 }
 
@@ -32,6 +37,7 @@ export function createAuthOperationContext(
   const persistSessionSafely = createSafeSessionPersistence(sessionPersistence.persistSession);
   const request = createAuthRequest(config);
   return {
+    captureSessionCommit: sessionPersistence.captureSessionCommit,
     config,
     request,
     persistSessionSafely,
@@ -39,29 +45,44 @@ export function createAuthOperationContext(
     replaceSession: sessionPersistence.replaceSession,
     setProtectedSessionPersistence: sessionPersistence.setProtectedSessionPersistence,
     handleSessionResponse: createSessionResponseHandler(persistSessionSafely),
+    invalidateSessionCommit: sessionPersistence.invalidateSessionCommit,
   };
 }
 
 /*** Keep paired session state in memory and select ordinary or protected persistence explicitly. */
 function createSessionPersistence(config: RequiredSupabaseAuthConfig) {
   let currentSession: AuthSession | null = null;
+  let sessionCommit = 0;
   let sessionLoaded = false;
-  let protectedSessionPersistence: ((session: AuthSession | null) => Promise<void>) | undefined;
+  let protectedSessionPersistence: ((session: AuthSession | null) => Promise<boolean>) | undefined;
+  const captureSessionCommit = () => sessionCommit;
+  const invalidateSessionCommit = () => {
+    sessionCommit += 1;
+  };
   const replaceSession = (session: AuthSession | null) => {
     currentSession = session;
     sessionLoaded = true;
   };
-  const persistSession = async (session: AuthSession | null): Promise<void> => {
+  const persistSession = async (
+    session: AuthSession | null,
+    expectedSessionCommit?: number,
+  ): Promise<void> => {
+    if (expectedSessionCommit !== undefined && expectedSessionCommit !== sessionCommit) return;
     if (session === null) replaceSession(null);
-    if (protectedSessionPersistence !== undefined) await protectedSessionPersistence(session);
-    else await persistOrdinarySession(config, session);
+    if (protectedSessionPersistence !== undefined) {
+      const shouldAttach = await protectedSessionPersistence(session);
+      if (!shouldAttach) return;
+    } else await persistOrdinarySession(config, session);
+    if (expectedSessionCommit !== undefined && expectedSessionCommit !== sessionCommit) return;
     if (session !== null) replaceSession(session);
   };
   return {
+    captureSessionCommit,
+    invalidateSessionCommit,
     persistSession,
     replaceSession,
     setProtectedSessionPersistence: (
-      persistence: (session: AuthSession | null) => Promise<void>,
+      persistence: (session: AuthSession | null) => Promise<boolean>,
     ) => {
       protectedSessionPersistence = persistence;
     },
@@ -101,11 +122,14 @@ function createAuthRequest(config: RequiredSupabaseAuthConfig) {
 }
 
 function createSafeSessionPersistence(
-  persistSession: (session: AuthSession | null) => Promise<void>,
+  persistSession: (session: AuthSession | null, expectedSessionCommit?: number) => Promise<void>,
 ) {
-  return async (session: AuthSession | null): Promise<AuthAdapterError | null> => {
+  return async (
+    session: AuthSession | null,
+    expectedSessionCommit?: number,
+  ): Promise<AuthAdapterError | null> => {
     try {
-      await persistSession(session);
+      await persistSession(session, expectedSessionCommit);
       return null;
     } catch {
       return createAuthError(
@@ -126,7 +150,7 @@ function createSessionResponseHandler(
     if (!response.ok) {
       const error = mapSupabaseError(response, body);
       if (options.clearExpiredSession === true && error.code === 'session_expired') {
-        const persistenceError = await persistSessionSafely(null);
+        const persistenceError = await persistSessionSafely(null, options.sessionCommit);
         if (persistenceError !== null) return { ok: false, error: persistenceError };
       }
       return { ok: false, error };
@@ -138,7 +162,7 @@ function createSessionResponseHandler(
         error: createAuthError('provider_error', 'Supabase returned an invalid session.', body),
       };
     }
-    const persistenceError = await persistSessionSafely(session);
+    const persistenceError = await persistSessionSafely(session, options.sessionCommit);
     return persistenceError === null
       ? { ok: true, data: session }
       : { ok: false, error: persistenceError };

@@ -23,11 +23,11 @@ export function createSupabaseProtectedClientSessionLifecycle(
 ): ProtectedClientSessionLifecyclePort {
   const state = createProtectedSessionState(context, dependencies);
   return {
-    clear: () => clearProtectedClientSession(context, dependencies, state.disable),
-    optIn: createOptInOperation(context, dependencies, state.enable),
+    clear: () => clearProtectedClientSession(context, dependencies, state.clear),
+    optIn: createOptInOperation(context, dependencies, state),
     restore: createRestoreOperation(context, dependencies, state),
     suspend: () => {
-      state.disable();
+      state.suspend();
       context.replaceSession(null);
       return Promise.resolve({ status: 'suspended' as const });
     },
@@ -41,26 +41,43 @@ function createProtectedSessionState(
 ) {
   let enabled = false;
   let generation = 0;
-  const disable = () => {
+  let clearGeneration: number | undefined;
+  const start = () => {
+    generation += 1;
+    clearGeneration = undefined;
+    return generation;
+  };
+  const invalidate = (reason: 'clear' | 'suspend') => {
     enabled = false;
     generation += 1;
+    clearGeneration = reason === 'clear' ? generation : undefined;
+    context.invalidateSessionCommit();
   };
   context.setProtectedSessionPersistence(async (session) => {
     if (session?.user.id !== dependencies.expectedAccountId) {
-      disable();
+      invalidate('clear');
       await removeProtectedCredential(dependencies);
-      return;
+      return true;
     }
-    if (!enabled) return;
+    if (!enabled) return true;
+    const writeGeneration = start();
     await writeProtectedCredential(dependencies, session);
+    return await completeProtectedWrite(
+      dependencies,
+      generation === writeGeneration,
+      clearGeneration,
+    );
   });
   return {
-    disable,
+    clear: () => invalidate('clear'),
     enable: () => {
       enabled = true;
     },
     isCurrent: (candidate: number) => candidate === generation,
-    startRestore: () => generation,
+    start,
+    suspend: () => invalidate('suspend'),
+    completeWrite: async (writeGeneration: number) =>
+      await completeProtectedWrite(dependencies, generation === writeGeneration, clearGeneration),
   };
 }
 
@@ -68,7 +85,7 @@ function createProtectedSessionState(
 function createOptInOperation(
   context: AuthOperationContext,
   dependencies: ProtectedClientSessionLifecycleDependencies,
-  enable: () => void,
+  state: ReturnType<typeof createProtectedSessionState>,
 ): ProtectedClientSessionLifecyclePort['optIn'] {
   return async (input) => {
     if (!hasRequiredProtection(dependencies)) return { status: 'protection_unsatisfied' };
@@ -77,9 +94,11 @@ function createOptInOperation(
     if (input.accountId !== dependencies.expectedAccountId || session.user.id !== input.accountId) {
       return { status: 'account_mismatch' };
     }
+    const writeGeneration = state.start();
     try {
       await writeProtectedCredential(dependencies, session);
-      enable();
+      if (!(await state.completeWrite(writeGeneration))) return failedResult();
+      state.enable();
       return { status: 'enabled' };
     } catch {
       return failedResult();
@@ -96,13 +115,13 @@ function createRestoreOperation(
   return async (input) => {
     if (input.interaction === 'background') return { status: 'interaction_required' };
     if (!hasRequiredProtection(dependencies)) return { status: 'protection_unsatisfied' };
-    const generation = state.startRestore();
+    const generation = state.start();
     const credential = await readProtectedCredential(dependencies);
     if (!state.isCurrent(generation)) return cancelledResult();
     if (!credential.ok) return credential.result;
     if (credential.data === undefined) return { status: 'not_enabled' };
     if (credential.data.accountId !== dependencies.expectedAccountId) {
-      return clearMismatchedProtectedCredential(context, dependencies, state.disable);
+      return clearMismatchedProtectedCredential(context, dependencies, state.clear);
     }
     return restoreSupabaseSession(context, dependencies, credential.data, state, generation);
   };
@@ -151,18 +170,16 @@ async function restoreSupabaseSession(
     const session = normalizeSupabaseSession(body);
     if (session === null) return { status: 'rejected', error: { code: 'provider_rejected' } };
     if (session.user.id !== dependencies.expectedAccountId) {
-      return await clearMismatchedProtectedCredential(context, dependencies, state.disable);
+      return await clearMismatchedProtectedCredential(context, dependencies, state.clear);
     }
     try {
       if (!state.isCurrent(generation)) return cancelledResult();
+      const writeGeneration = state.start();
       await writeProtectedCredential(dependencies, session);
+      if (!(await state.completeWrite(writeGeneration))) return cancelledResult();
     } catch {
       context.replaceSession(null);
       return failedResult();
-    }
-    if (!state.isCurrent(generation)) {
-      await removeStaleRestoredCredential(dependencies);
-      return cancelledResult();
     }
     state.enable();
     context.replaceSession(session);
@@ -172,15 +189,15 @@ async function restoreSupabaseSession(
   }
 }
 
-/*** Remove a credential written by a restore that was invalidated while persistence was pending. */
-async function removeStaleRestoredCredential(
+/*** Preserve suspended credentials and remove only a late write left by the current clear transition. */
+async function completeProtectedWrite(
   dependencies: ProtectedClientSessionLifecycleDependencies,
-): Promise<void> {
-  try {
-    await removeProtectedCredential(dependencies);
-  } catch {
-    // The lifecycle remains fail-closed because its invalidated session is never attached.
-  }
+  isCurrent: boolean,
+  clearGeneration: number | undefined,
+): Promise<boolean> {
+  if (isCurrent) return true;
+  if (clearGeneration !== undefined) await removeProtectedCredential(dependencies);
+  return false;
 }
 
 /*** Remove a credential that targets a different account before it can be reused. */

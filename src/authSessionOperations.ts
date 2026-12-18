@@ -7,6 +7,7 @@ import { createAuthError, mapNetworkError, mapSupabaseError, readResponseBody } 
 /*** Create the Supabase sign-out implementation for the neutral authentication port. */
 export function createSignOutOperation(context: AuthOperationContext): AuthPort['signOut'] {
   return async (input): Promise<AuthResult> => {
+    context.invalidateSessionCommit();
     const providerError = await signOutProvider(context, input?.allDevices === true);
     const persistenceError = await context.persistSessionSafely(null);
     if (persistenceError !== null) return { ok: false, error: persistenceError };
@@ -34,6 +35,7 @@ export function createRefreshSessionOperation(
   context: AuthOperationContext,
 ): AuthPort['refreshSession'] {
   return async (): Promise<AuthResult<AuthSession | null>> => {
+    const sessionCommit = context.captureSessionCommit();
     const session = await readRefreshSession(context);
     if (!session.ok) return session;
     if (session.data?.refreshToken === undefined) {
@@ -46,7 +48,10 @@ export function createRefreshSessionOperation(
       const response = await context.request('token?grant_type=refresh_token', {
         body: { refresh_token: session.data.refreshToken },
       });
-      return await context.handleSessionResponse(response, { clearExpiredSession: true });
+      return await context.handleSessionResponse(response, {
+        clearExpiredSession: true,
+        sessionCommit,
+      });
     } catch (error) {
       return { ok: false, error: mapNetworkError(error) };
     }
