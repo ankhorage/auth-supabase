@@ -1,3 +1,4 @@
+export type { SupabaseAuthAdapter } from './createSupabaseAuthAdapter.js';
 export { createSupabaseAuthAdapter } from './createSupabaseAuthAdapter.js';
 export { createSupabaseServerCallerAuthenticationPort } from './createSupabaseServerCallerAuthenticationPort.js';
 export type {

@@ -41,7 +41,7 @@ it('finalizes cancellation, removes the verifier, and permits immediate restart'
 
   const cancelled = await adapter.completeAuthorization.call(adapter, {
     attemptId: started.attemptId,
-    response: { type: 'cancelled', reason: 'browser_dismissed' },
+    response: { reason: 'browser_dismissed', type: 'cancelled' },
   });
 
   expect(cancelled).toEqual({

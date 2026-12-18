@@ -44,7 +44,7 @@ it('models browser and provider cancellation without exchanging a code', async (
   expect(
     await adapter.completeAuthorization({
       attemptId: started.attemptId,
-      response: { type: 'cancelled', reason: 'browser_dismissed' },
+      response: { reason: 'browser_dismissed', type: 'cancelled' },
     }),
   ).toEqual({
     ok: false,

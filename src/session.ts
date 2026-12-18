@@ -47,7 +47,7 @@ export function normalizeSupabaseUser(body: unknown): AuthUser | null {
   return user;
 }
 
-export function parseStoredSession(value: string | null): AuthSession | null {
+export function parseStoredSession(value: null | string): AuthSession | null {
   if (value === null) return null;
   try {
     const parsed: unknown = JSON.parse(value);

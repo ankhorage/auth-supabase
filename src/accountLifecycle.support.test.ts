@@ -13,7 +13,7 @@ export function createStoredSession(): AuthSession {
   return {
     accessToken: 'stored-access-token',
     refreshToken: 'stored-refresh-token',
-    user: { id: 'stored-user', email: 'stored@example.com' },
+    user: { email: 'stored@example.com', id: 'stored-user' },
   };
 }
 
@@ -89,10 +89,10 @@ export function createVerifiedProfileHarness() {
       calls,
       profileRows: [
         {
-          id: 'oauth-user',
-          email: 'person@example.com',
-          display_name: 'OAuth Person',
           avatar_url: 'https://example.com/oauth.png',
+          display_name: 'OAuth Person',
+          email: 'person@example.com',
+          id: 'oauth-user',
         },
       ],
     }),
@@ -111,8 +111,8 @@ function oauthSessionResponse(): Response {
       email: 'person@example.com',
       app_metadata: {},
       user_metadata: {
-        full_name: 'OAuth Person',
         avatar_url: 'https://example.com/oauth.png',
+        full_name: 'OAuth Person',
       },
       aud: 'authenticated',
     },

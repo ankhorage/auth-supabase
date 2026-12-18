@@ -16,40 +16,40 @@ export const CONSUMED_CALLBACK_RETENTION_MS = 24 * 60 * 60 * 1000;
 export const MAX_CONSUMED_CALLBACKS = 32;
 
 export interface CreateSupabaseOAuthAdapterInput {
-  url: string;
   anonKey: string;
   fetch: SupabaseAuthFetch;
+  providers: readonly SupabaseOAuthProviderId[];
   storage: SupabaseAuthStorage;
   storageKey: string;
-  providers: readonly SupabaseOAuthProviderId[];
-  randomBytes?: SupabaseAuthRandomBytes;
-  persistSession(session: AuthSession): Promise<void>;
-  verifyProfile?: SupabaseOAuthProfileVerifier;
-  onLifecycleEvent?: SupabaseOAuthLifecycleObserver;
-  now?: () => number;
+  url: string;
   attemptLifetimeMs?: number;
+  onLifecycleEvent?: SupabaseOAuthLifecycleObserver;
+  randomBytes?: SupabaseAuthRandomBytes;
+  verifyProfile?: SupabaseOAuthProfileVerifier;
+  persistSession(session: AuthSession): Promise<void>;
+  now?: () => number;
 }
 
 export interface StoredOAuthAttempt {
-  version: typeof ATTEMPT_VERSION;
+  createdAt: number;
+  expiresAt: number;
   id: string;
   provider: SupabaseOAuthProviderId;
   redirectUri: string;
-  status: 'pending' | 'completing' | 'completed';
-  createdAt: number;
-  expiresAt: number;
+  status: 'completed' | 'completing' | 'pending';
+  version: typeof ATTEMPT_VERSION;
   callbackFingerprint?: string;
 }
 
 export interface StoredConsumedOAuthCallback {
-  fingerprint: string;
   expiresAt: number;
+  fingerprint: string;
 }
 
 export interface StoredConsumedOAuthCallbacks {
-  version: typeof CONSUMED_CALLBACKS_VERSION;
   callbacks: readonly StoredConsumedOAuthCallback[];
+  version: typeof CONSUMED_CALLBACKS_VERSION;
 }
 
 export type StoredOAuthAttemptReadResult =
-  { type: 'missing' } | { type: 'invalid' } | { type: 'valid'; attempt: StoredOAuthAttempt };
+  { attempt: StoredOAuthAttempt; type: 'valid' } | { type: 'invalid' } | { type: 'missing' };

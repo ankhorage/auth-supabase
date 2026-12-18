@@ -10,10 +10,10 @@ import type {
 import type { SupabaseOAuthProviderId } from './oauthProviderDefinitions.js';
 
 interface OAuthErrorRule {
-  readonly matches: (normalized: string) => boolean;
   readonly code: AuthOAuthErrorCode;
-  readonly stage?: AuthOAuthErrorStage;
   readonly message: string;
+  readonly stage?: AuthOAuthErrorStage;
+  readonly matches: (normalized: string) => boolean;
 }
 
 const OAUTH_ERROR_RULES: readonly OAuthErrorRule[] = [

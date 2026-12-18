@@ -31,13 +31,13 @@ import {
 } from './oauthTypes.js';
 
 type LoadedAttempt =
-  | { readonly ok: true; readonly attempt: StoredOAuthAttempt }
+  | { readonly attempt: StoredOAuthAttempt; readonly ok: true }
   | { readonly ok: false; readonly result: AuthOAuthCompletionResult };
 type ParsedCompletion =
-  | { readonly ok: true; readonly code: string }
+  | { readonly code: string; readonly ok: true }
   | { readonly ok: false; readonly result: AuthOAuthCompletionResult };
 type ReservedCallback =
-  | { readonly ok: true; readonly callbackFingerprint: string }
+  | { readonly callbackFingerprint: string; readonly ok: true }
   | { readonly ok: false; readonly result: AuthOAuthCompletionResult };
 
 /*** Completes one Supabase OAuth authorization attempt. */
@@ -122,7 +122,7 @@ async function parseCompletion(
 async function completeCancellation(
   context: OAuthRuntimeContext,
   attempt: StoredOAuthAttempt,
-  stage: 'transport' | 'callback',
+  stage: 'callback' | 'transport',
   reason: AuthOAuthCancellationReason,
 ): Promise<ParsedCompletion> {
   await finalizeOAuthAttemptState(context, attempt);
@@ -208,7 +208,7 @@ async function writeCallbackLedger(
   attempt: StoredOAuthAttempt,
   callbacks: readonly StoredConsumedOAuthCallback[],
   fingerprint: string,
-): Promise<{ ok: true } | { ok: false; result: AuthOAuthCompletionResult }> {
+): Promise<{ ok: false; result: AuthOAuthCompletionResult } | { ok: true }> {
   try {
     await writeConsumedCallbacks(context.storage, context.consumedCallbacksStorageKey, [
       ...callbacks,

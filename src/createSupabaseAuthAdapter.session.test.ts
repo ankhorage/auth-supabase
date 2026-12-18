@@ -15,8 +15,8 @@ it('normalizes a sign-up response with a user only', async () => {
     fetch: createFetch([
       jsonResponse({
         user: {
-          id: 'user-3',
           email: 'confirm@example.com',
+          id: 'user-3',
         },
       }),
     ]),
@@ -30,8 +30,8 @@ it('normalizes a sign-up response with a user only', async () => {
   expect(result).toEqual({
     ok: true,
     data: {
-      id: 'user-3',
       email: 'confirm@example.com',
+      id: 'user-3',
     },
   });
 });
@@ -71,8 +71,8 @@ it('verifies an email OTP and persists the session', async () => {
           access_token: 'otp-access-token',
           refresh_token: 'otp-refresh-token',
           user: {
-            id: 'user-4',
             email: 'otp@example.com',
+            id: 'user-4',
           },
         }),
       ],
@@ -105,7 +105,7 @@ it('refreshes a stored session', async () => {
     'ankhorage.supabase-auth.session': JSON.stringify({
       accessToken: 'old-access-token',
       refreshToken: 'old-refresh-token',
-      user: { id: 'user-5', email: 'refresh@example.com' },
+      user: { email: 'refresh@example.com', id: 'user-5' },
     }),
   });
   const calls: FetchCall[] = [];
@@ -119,8 +119,8 @@ it('refreshes a stored session', async () => {
           access_token: 'new-access-token',
           refresh_token: 'new-refresh-token',
           user: {
-            id: 'user-5',
             email: 'refresh@example.com',
+            id: 'user-5',
           },
         }),
       ],
@@ -166,7 +166,7 @@ it('reads and removes storage-backed sessions', async () => {
     'ankhorage.supabase-auth.session': JSON.stringify({
       accessToken: 'stored-access-token',
       refreshToken: 'stored-refresh-token',
-      user: { id: 'user-6', email: 'stored@example.com' },
+      user: { email: 'stored@example.com', id: 'user-6' },
     }),
   });
   const calls: FetchCall[] = [];
@@ -183,7 +183,7 @@ it('reads and removes storage-backed sessions', async () => {
     data: {
       accessToken: 'stored-access-token',
       refreshToken: 'stored-refresh-token',
-      user: { id: 'user-6', email: 'stored@example.com' },
+      user: { email: 'stored@example.com', id: 'user-6' },
     },
   });
   const signOutResult = await adapter.signOut();

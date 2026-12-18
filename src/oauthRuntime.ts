@@ -5,13 +5,13 @@ import { normalizeAttemptLifetime } from './oauthStorage.js';
 import type { CreateSupabaseOAuthAdapterInput } from './oauthTypes.js';
 
 export interface OAuthRuntimeContext extends CreateSupabaseOAuthAdapterInput {
+  readonly attemptLifetimeMs: number;
+  readonly attemptStorageKey: string;
+  readonly codeVerifierStorageKey: string;
+  readonly consumedCallbacksStorageKey: string;
   readonly providers: [SupabaseOAuthProviderId, ...SupabaseOAuthProviderId[]];
   readonly providerSet: ReadonlySet<SupabaseOAuthProviderId>;
-  readonly attemptStorageKey: string;
-  readonly consumedCallbacksStorageKey: string;
-  readonly codeVerifierStorageKey: string;
   readonly now: () => number;
-  readonly attemptLifetimeMs: number;
 }
 
 export function createOAuthRuntimeContext(
@@ -37,10 +37,10 @@ export function createOAuthRuntimeContext(
 }
 
 export type OAuthStartPreparation =
+  | { readonly ok: false; readonly result: AuthOAuthStartResult }
   | {
       readonly ok: true;
       readonly provider: SupabaseOAuthProviderId;
-      readonly redirectUri: string;
       readonly queryParams: Readonly<Record<string, string>>;
-    }
-  | { readonly ok: false; readonly result: AuthOAuthStartResult };
+      readonly redirectUri: string;
+    };

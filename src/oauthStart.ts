@@ -1,5 +1,6 @@
-import type { AuthOAuthStartResult, StartOAuthAuthorizationInput } from '@ankhorage/contracts/auth';
 import { randomBytes } from '@noble/hashes/utils.js';
+
+import type { AuthOAuthStartResult, StartOAuthAuthorizationInput } from '@ankhorage/contracts/auth';
 
 import { createOAuthAttemptId } from './oauthAttemptId.js';
 import { oauthStartError } from './oauthErrors.js';

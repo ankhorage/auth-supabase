@@ -33,10 +33,10 @@ export function createMemoryStorage(initial: Readonly<Record<string, string>> = 
 
 export function createHarness(
   options: {
-    readonly now?: number;
     readonly attemptLifetimeMs?: number;
-    readonly initial?: Readonly<Record<string, string>>;
     readonly fetch?: SupabaseAuthFetch;
+    readonly initial?: Readonly<Record<string, string>>;
+    readonly now?: number;
     readonly persistSession?: () => Promise<void>;
   } = {},
 ) {
@@ -73,7 +73,7 @@ export function createHarness(
 }
 
 export async function startAuthorization(
-  adapter: Pick<AuthPort, 'startAuthorization' | 'completeAuthorization'>,
+  adapter: Pick<AuthPort, 'completeAuthorization' | 'startAuthorization'>,
 ) {
   const result = await adapter.startAuthorization.call(adapter, {
     provider: 'google',
@@ -120,8 +120,8 @@ export function validExchangeResponse(index = 1): Response {
 }
 
 export const TERMINAL_ERROR_CASES: readonly {
-  readonly input: (attemptId: string) => CompleteOAuthAuthorizationInput;
   readonly fetch?: SupabaseAuthFetch;
+  readonly input: (attemptId: string) => CompleteOAuthAuthorizationInput;
   readonly persistSession?: () => Promise<void>;
 }[] = [
   {

@@ -1,26 +1,7 @@
 {
   "name": "@ankhorage/auth-supabase",
-  "type": "module",
   "version": "2.1.1",
   "description": "Supabase adapter implementing the provider-neutral Ankhorage auth port.",
-  "homepage": "https://github.com/ankhorage/auth-supabase#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/auth-supabase/issues"
-  },
-  "license": "MIT",
-  "main": "./dist/index.js",
-  "sideEffects": false,
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/auth-supabase.git"
-  },
   "keywords": [
     "adapter",
     "ankhorage",
@@ -33,40 +14,60 @@
     "supabase",
     "typescript"
   ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/auth-supabase#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/auth-supabase.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/auth-supabase/issues"
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
     "docs": "paradox && ankhorage-prettier --write paradox README.md",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "prepack": "bun run build",
     "test": "bun test src",
     "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "version-packages": "ankhorage-changeset version",
-    "knip:check": "ankhorage-knip"
-  },
-  "devDependencies": {
-    "@ankhorage/devtools": "^2.11.3",
-    "@ankhorage/paradox": "^0.6.1",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^26.6.11",
-    "typescript": "^6.0.3"
+    "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/auth": "^0.3.0",
+    "@ankhorage/auth": "^0.4.0",
     "@ankhorage/contracts": "^26.17.1",
+    "@ankhorage/store": "^0.2.0",
     "@noble/hashes": "2.4.0"
   },
-  "packageManager": "bun@1.4.2"
+  "devDependencies": {
+    "@ankhorage/devtools": "^2.20.1",
+    "@ankhorage/paradox": "^0.6.1",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
+  }
 }

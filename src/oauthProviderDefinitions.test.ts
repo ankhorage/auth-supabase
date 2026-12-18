@@ -44,10 +44,10 @@ test('materializes official GoTrue Google environment names', () => {
   ).toEqual({
     ok: true,
     data: {
-      GOTRUE_EXTERNAL_GOOGLE_ENABLED: 'true',
       GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID: 'google-client-id',
-      GOTRUE_EXTERNAL_GOOGLE_SECRET: 'sentinel-google-secret',
+      GOTRUE_EXTERNAL_GOOGLE_ENABLED: 'true',
       GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI: 'http://localhost:9999/callback',
+      GOTRUE_EXTERNAL_GOOGLE_SECRET: 'sentinel-google-secret',
     },
   });
 });
@@ -65,10 +65,10 @@ test('materializes official GoTrue Apple environment names', () => {
   ).toEqual({
     ok: true,
     data: {
-      GOTRUE_EXTERNAL_APPLE_ENABLED: 'true',
       GOTRUE_EXTERNAL_APPLE_CLIENT_ID: 'apple-client-id',
-      GOTRUE_EXTERNAL_APPLE_SECRET: 'sentinel-apple-secret',
+      GOTRUE_EXTERNAL_APPLE_ENABLED: 'true',
       GOTRUE_EXTERNAL_APPLE_REDIRECT_URI: 'http://localhost:9999/callback',
+      GOTRUE_EXTERNAL_APPLE_SECRET: 'sentinel-apple-secret',
     },
   });
 });

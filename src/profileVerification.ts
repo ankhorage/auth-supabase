@@ -13,28 +13,28 @@ const DEFAULT_PROFILE_FIELDS = ['email', 'displayName', 'avatarUrl'] as const;
 const DEFAULT_MAX_ATTEMPTS = 4;
 const DEFAULT_RETRY_DELAY_MS = 75;
 const PROFILE_COLUMN_BY_FIELD = {
-  email: 'email',
-  displayName: 'display_name',
   avatarUrl: 'avatar_url',
-  username: 'username',
+  displayName: 'display_name',
+  email: 'email',
   phone: 'phone',
+  username: 'username',
 } as const satisfies Record<SupabaseAuthProfileField, string>;
 const PROFILE_COLUMN_MAP = new Map<SupabaseAuthProfileField, string>(
   Object.entries(PROFILE_COLUMN_BY_FIELD) as [SupabaseAuthProfileField, string][],
 );
 
 interface NormalizedSupabaseAuthProfileVerificationConfig {
-  table: string;
   fields: SupabaseAuthProfileField[];
   maxAttempts: number;
   retryDelayMs: number;
+  table: string;
 }
 
 export function createSupabaseOAuthProfileVerifier(input: {
-  url: string;
   anonKey: string;
-  fetch: SupabaseAuthFetch;
   config: SupabaseAuthProfileVerificationConfig;
+  fetch: SupabaseAuthFetch;
+  url: string;
 }): SupabaseOAuthProfileVerifier {
   const config = normalizeSupabaseAuthProfileVerificationConfig(input.config);
   const url = input.url.replace(/\/+$/, '');
@@ -50,11 +50,11 @@ export function createSupabaseOAuthProfileVerifier(input: {
 }
 
 export async function verifySupabaseOAuthProfile(input: {
-  url: string;
   anonKey: string;
-  fetch: SupabaseAuthFetch;
   config: SupabaseAuthProfileVerificationConfig;
+  fetch: SupabaseAuthFetch;
   session: AuthSession;
+  url: string;
 }): Promise<SupabaseOAuthProfileVerificationResult> {
   const config = normalizeSupabaseAuthProfileVerificationConfig(input.config);
   const endpoint = createProfileEndpoint(input.url, config, input.session.user.id);
@@ -80,9 +80,9 @@ async function fetchProfileRows(
   input: { anonKey: string; fetch: SupabaseAuthFetch; session: AuthSession },
   endpoint: string,
 ): Promise<
-  | { type: 'retry'; message: string }
-  | { type: 'rows'; rows: unknown[] }
-  | { type: 'failure'; result: SupabaseOAuthProfileVerificationResult }
+  | { message: string; type: 'retry' }
+  | { result: SupabaseOAuthProfileVerificationResult; type: 'failure' }
+  | { rows: unknown[]; type: 'rows' }
 > {
   let response: Response;
   try {
@@ -109,8 +109,8 @@ async function fetchProfileRows(
 async function parseProfileRows(
   response: Response,
 ): Promise<
-  | { type: 'rows'; rows: unknown[] }
-  | { type: 'failure'; result: SupabaseOAuthProfileVerificationResult }
+  | { result: SupabaseOAuthProfileVerificationResult; type: 'failure' }
+  | { rows: unknown[]; type: 'rows' }
 > {
   let body: unknown;
   try {

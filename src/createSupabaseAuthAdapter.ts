@@ -1,4 +1,4 @@
-import type { AuthPort } from '@ankhorage/auth';
+import type { AuthPort, ProtectedClientSessionLifecyclePort } from '@ankhorage/auth';
 import type { AuthSession } from '@ankhorage/contracts/auth';
 
 import {
@@ -17,17 +17,22 @@ import {
   createRefreshSessionOperation,
   createSignOutOperation,
 } from './authSessionOperations.js';
+import { createSupabaseProtectedClientSessionLifecycle } from './createSupabaseProtectedClientSessionLifecycle.js';
 import { createSupabaseOAuthAdapter } from './oauth.js';
 import { oauthCompletionError, oauthStartError } from './oauthErrors.js';
 import { createSupabaseOAuthProfileVerifier } from './profileVerification.js';
 import type { SupabaseAuthConfig, SupabaseOAuthProfileVerifier } from './types.js';
 
+export type SupabaseAuthAdapter = AuthPort & {
+  readonly protectedClientSession?: ProtectedClientSessionLifecyclePort;
+};
+
 /*** Create a Supabase implementation of the provider-neutral authentication port. */
-export function createSupabaseAuthAdapter(config: SupabaseAuthConfig): AuthPort {
+export function createSupabaseAuthAdapter(config: SupabaseAuthConfig): SupabaseAuthAdapter {
   const normalizedConfig = validateSupabaseAuthConfig(config);
   const context = createAuthOperationContext(normalizedConfig);
   const oauth = createOAuthOperations(context);
-  return {
+  const adapter: AuthPort = {
     signIn: createSignInOperation(context),
     signUp: createSignUpOperation(context),
     signOut: createSignOutOperation(context),
@@ -38,6 +43,15 @@ export function createSupabaseAuthAdapter(config: SupabaseAuthConfig): AuthPort 
     startAuthorization: oauth.startAuthorization,
     completeAuthorization: oauth.completeAuthorization,
   };
+  return normalizedConfig.protectedClientSession === undefined
+    ? adapter
+    : {
+        ...adapter,
+        protectedClientSession: createSupabaseProtectedClientSessionLifecycle(
+          context,
+          normalizedConfig.protectedClientSession,
+        ),
+      };
 }
 
 /*** Create OAuth port operations from the configured Supabase provider set. */
@@ -64,7 +78,7 @@ function createOAuthOperations(context: AuthOperationContext) {
 /*** Return explicit unsupported OAuth results when no OAuth provider was configured. */
 function createDisabledOAuthOperations(): Pick<
   AuthPort,
-  'startAuthorization' | 'completeAuthorization'
+  'completeAuthorization' | 'startAuthorization'
 > {
   return {
     startAuthorization: (input) =>

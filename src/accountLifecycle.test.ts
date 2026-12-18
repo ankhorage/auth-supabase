@@ -24,8 +24,8 @@ it('normalizes Google and Apple provider metadata into the canonical AuthUser fi
       id: 'google-user',
       email: 'google@example.com',
       user_metadata: {
-        full_name: 'Google Person',
         avatar_url: 'https://example.com/google.png',
+        full_name: 'Google Person',
         preferred_username: 'google-person',
       },
     }),
@@ -131,10 +131,10 @@ it('verifies the generated profile and emits metadata-only correlated lifecycle 
       accessToken: ACCESS_TOKEN,
       refreshToken: REFRESH_TOKEN,
       user: {
-        id: 'oauth-user',
-        email: 'person@example.com',
-        displayName: 'OAuth Person',
         avatarUrl: 'https://example.com/oauth.png',
+        displayName: 'OAuth Person',
+        email: 'person@example.com',
+        id: 'oauth-user',
       },
     },
   });
@@ -168,9 +168,9 @@ it('returns a recoverable profile error while retaining the exchanged session fo
     storage,
     oauthProviders: ['apple'],
     profileVerification: {
-      table: 'profiles',
       maxAttempts: 1,
       retryDelayMs: 0,
+      table: 'profiles',
     },
     onOAuthLifecycleEvent(event) {
       events.push(event);
@@ -185,9 +185,9 @@ it('returns a recoverable profile error while retaining the exchanged session fo
     status: 'error',
     error: {
       code: 'profile_creation_failed',
-      stage: 'profile',
       provider: 'apple',
       recoverable: true,
+      stage: 'profile',
     },
   });
   expect(values.get(SESSION_STORAGE_KEY)).toContain(ACCESS_TOKEN);
