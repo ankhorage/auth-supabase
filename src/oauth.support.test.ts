@@ -1,15 +1,16 @@
-import type { AuthPort } from '@ankhorage/auth';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { utf8ToBytes } from '@noble/hashes/utils.js';
 import { expect } from 'bun:test';
+
+import type { AuthPort } from '@ankhorage/auth';
 
 import { createSupabaseAuthAdapter } from './createSupabaseAuthAdapter.js';
 import type { SupabaseAuthStorage } from './types.js';
 
 export interface CanonicalOAuthCall {
-  readonly url: string;
   readonly hasExpectedCode: boolean;
   readonly hasVerifier: boolean;
+  readonly url: string;
 }
 
 export function createMemoryStorage(initial: Record<string, string> = {}) {
@@ -45,9 +46,9 @@ export function testFetch(
 
 export function oauthSessionResponse(input: {
   accessToken: string;
+  email: string;
   refreshToken: string;
   userId: string;
-  email: string;
 }): Response {
   return Response.json({
     access_token: input.accessToken,
@@ -175,7 +176,7 @@ export function createConcurrentOAuthHarness() {
 
 export function createInjectedCryptoHarness(storage: SupabaseAuthStorage, originalCrypto: Crypto) {
   let exchanges = 0;
-  let authorizationChallenge: string | null = null;
+  let authorizationChallenge: null | string = null;
   let matchingVerifier = false;
   let randomValueCalls = 0;
   const adapter = createSupabaseAuthAdapter({

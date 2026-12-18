@@ -9,10 +9,10 @@ const SESSION = {
   accessToken: 'sentinel-phase3-access-token-do-not-leak',
   refreshToken: 'sentinel-phase3-refresh-token-do-not-leak',
   user: {
-    id: 'user-1',
-    email: 'person@example.com',
-    displayName: 'Person Example',
     avatarUrl: 'https://example.com/avatar.png',
+    displayName: 'Person Example',
+    email: 'person@example.com',
+    id: 'user-1',
   },
 };
 
@@ -46,7 +46,7 @@ it('normalizes one safe app-owned profile verification model', () => {
 });
 
 it('retries trigger visibility and verifies exactly one matching profile row', async () => {
-  const calls: { url: string; headers: Headers }[] = [];
+  const calls: { headers: Headers; url: string }[] = [];
   const responses = [
     jsonResponse([]),
     jsonResponse([
@@ -88,14 +88,14 @@ it('returns safe failures for missing, duplicate, and mismatched profile rows', 
     url: 'https://example.supabase.co',
     anonKey: 'anon-key',
     fetch: createFetch([jsonResponse([])]),
-    config: { table: 'profiles', maxAttempts: 1, retryDelayMs: 0 },
+    config: { maxAttempts: 1, retryDelayMs: 0, table: 'profiles' },
     session: SESSION,
   });
   const duplicate = await verifySupabaseOAuthProfile({
     url: 'https://example.supabase.co',
     anonKey: 'anon-key',
     fetch: createFetch([jsonResponse([{ id: 'user-1' }, { id: 'user-1' }])]),
-    config: { table: 'profiles', maxAttempts: 1, retryDelayMs: 0 },
+    config: { maxAttempts: 1, retryDelayMs: 0, table: 'profiles' },
     session: SESSION,
   });
   const mismatch = await verifySupabaseOAuthProfile({
@@ -111,7 +111,7 @@ it('returns safe failures for missing, duplicate, and mismatched profile rows', 
         },
       ]),
     ]),
-    config: { table: 'profiles', maxAttempts: 1, retryDelayMs: 0 },
+    config: { maxAttempts: 1, retryDelayMs: 0, table: 'profiles' },
     session: SESSION,
   });
 
@@ -135,7 +135,7 @@ it('returns safe failures for missing, duplicate, and mismatched profile rows', 
 
 function createFetch(
   responses: Response[],
-  calls: { url: string; headers: Headers }[] = [],
+  calls: { headers: Headers; url: string }[] = [],
 ): typeof fetch {
   return (input, init) => {
     calls.push({

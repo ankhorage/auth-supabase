@@ -1,6 +1,7 @@
-import type { AuthOAuthProviderId, AuthOAuthStartResult } from '@ankhorage/contracts/auth';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { isBytes, utf8ToBytes } from '@noble/hashes/utils.js';
+
+import type { AuthOAuthProviderId, AuthOAuthStartResult } from '@ankhorage/contracts/auth';
 
 import { oauthStartError } from './oauthErrors.js';
 import {
@@ -25,7 +26,7 @@ const DANGEROUS_PROTOCOLS = new Set(['data:', 'file:', 'javascript:']);
 export function resolveEnabledProvider(
   requestedProvider: AuthOAuthProviderId,
   providers: ReadonlySet<SupabaseOAuthProviderId>,
-): { ok: true; provider: SupabaseOAuthProviderId } | { ok: false; result: AuthOAuthStartResult } {
+): { ok: false; result: AuthOAuthStartResult } | { ok: true; provider: SupabaseOAuthProviderId } {
   const provider = requestedProvider.trim();
   if (!isSupabaseOAuthProviderId(provider) || !providers.has(provider)) {
     return {
@@ -45,7 +46,7 @@ export function resolveEnabledProvider(
 export function normalizeRedirectUri(
   rawRedirectUri: string,
   provider: SupabaseOAuthProviderId,
-): { ok: true; value: string } | { ok: false; result: AuthOAuthStartResult } {
+): { ok: false; result: AuthOAuthStartResult } | { ok: true; value: string } {
   const url = parseAbsoluteUrl(rawRedirectUri.trim());
   if (url === null) {
     return invalidRedirect(
@@ -66,7 +67,7 @@ export function normalizeRedirectUri(
 export function normalizeQueryParams(
   queryParams: Readonly<Record<string, string>> | undefined,
   provider: SupabaseOAuthProviderId,
-): { ok: true; value: Record<string, string> } | { ok: false; result: AuthOAuthStartResult } {
+): { ok: false; result: AuthOAuthStartResult } | { ok: true; value: Record<string, string> } {
   const entries = Object.entries(queryParams ?? {}).map(
     ([key, value]) => [key.trim(), value.trim()] as const,
   );
@@ -170,7 +171,7 @@ function encodeBase64Triplet(bytes: Uint8Array, index: number): string {
   return encoded.join('');
 }
 
-function parseAbsoluteUrl(value: string): URL | null {
+function parseAbsoluteUrl(value: string): null | URL {
   try {
     return new URL(value);
   } catch {

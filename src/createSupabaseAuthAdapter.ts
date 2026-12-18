@@ -78,7 +78,7 @@ function createOAuthOperations(context: AuthOperationContext) {
 /*** Return explicit unsupported OAuth results when no OAuth provider was configured. */
 function createDisabledOAuthOperations(): Pick<
   AuthPort,
-  'startAuthorization' | 'completeAuthorization'
+  'completeAuthorization' | 'startAuthorization'
 > {
   return {
     startAuthorization: (input) =>

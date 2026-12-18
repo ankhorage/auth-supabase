@@ -13,9 +13,9 @@ export type SupabaseAuthFetch = (input: RequestInfo | URL, init?: RequestInit) =
 export type SupabaseAuthRandomBytes = (length: number) => Uint8Array;
 
 export interface SupabaseAuthStorage {
-  getItem(key: string): string | Promise<string | null> | null;
-  setItem(key: string, value: string): void | Promise<void>;
-  removeItem(key: string): void | Promise<void>;
+  getItem(key: string): null | Promise<null | string> | string;
+  removeItem(key: string): Promise<void> | void;
+  setItem(key: string, value: string): Promise<void> | void;
 }
 
 export const SUPABASE_AUTH_PROFILE_FIELDS = [
@@ -44,14 +44,14 @@ export interface SupabaseOAuthProfileVerificationInput {
   session: AuthSession;
 }
 
-export type SupabaseOAuthProfileVerificationResult = { ok: true } | { ok: false; message: string };
+export type SupabaseOAuthProfileVerificationResult = { message: string; ok: false } | { ok: true };
 
 export type SupabaseOAuthProfileVerifier = (
   input: SupabaseOAuthProfileVerificationInput,
 ) => Promise<SupabaseOAuthProfileVerificationResult>;
 
 export type SupabaseOAuthLifecycleStatus =
-  'started' | 'cancelled' | 'error' | 'profile_verified' | 'authenticated';
+  'authenticated' | 'cancelled' | 'error' | 'profile_verified' | 'started';
 
 export interface SupabaseOAuthLifecycleEvent {
   correlationId: string;
@@ -67,26 +67,26 @@ export interface SupabaseOAuthLifecycleEvent {
  */
 export type SupabaseOAuthLifecycleObserver = (
   event: SupabaseOAuthLifecycleEvent,
-) => void | Promise<void>;
+) => Promise<void> | void;
 
 export interface SupabaseAuthConfig {
-  url: string;
   anonKey: string;
+  url: string;
   fetch?: SupabaseAuthFetch;
-  storage?: SupabaseAuthStorage;
-  storageKey?: string;
   oauthProviders?: readonly AuthOAuthProviderId[];
   oauthRandomBytes?: SupabaseAuthRandomBytes;
-  profileVerification?: SupabaseAuthProfileVerificationConfig;
   onOAuthLifecycleEvent?: SupabaseOAuthLifecycleObserver;
+  profileVerification?: SupabaseAuthProfileVerificationConfig;
   /** Enables authenticated protected-session persistence through the host-owned protected store. */
   protectedClientSession?: ProtectedClientSessionLifecycleDependencies;
+  storage?: SupabaseAuthStorage;
+  storageKey?: string;
 }
 
 /** Configure server-side verification without browser storage or application-specific state. */
 export interface SupabaseServerCallerAuthenticationConfig {
-  readonly url: string;
   readonly anonKey: string;
+  readonly url: string;
   readonly fetch?: SupabaseAuthFetch;
 }
 
@@ -106,6 +106,6 @@ export type SupabaseAuthErrorCode =
   | 'validation_error';
 
 export interface SupabaseProviderErrorCause {
-  status?: number;
   body?: unknown;
+  status?: number;
 }

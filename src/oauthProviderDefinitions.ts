@@ -10,29 +10,29 @@ export type SupabaseOAuthSecretPayload = SecretPayload & {
 };
 
 export interface SupabaseOAuthSecretFieldDefinition {
-  name: 'clientId' | 'clientSecret';
   label: string;
+  name: 'clientId' | 'clientSecret';
   secret: boolean;
 }
 
 export interface SupabaseOAuthRuntimeEnvironmentDefinition {
-  enabled: string;
   clientId: string;
   clientSecret: string;
+  enabled: string;
   redirectUri: string;
 }
 
 export interface SupabaseOAuthProviderDefinition {
+  defaultScopes: readonly string[];
   id: SupabaseOAuthProviderId;
   label: string;
-  defaultScopes: readonly string[];
-  secretFields: readonly SupabaseOAuthSecretFieldDefinition[];
   runtimeEnvironment: SupabaseOAuthRuntimeEnvironmentDefinition;
+  secretFields: readonly SupabaseOAuthSecretFieldDefinition[];
 }
 
 const SHARED_SECRET_FIELDS = [
-  { name: 'clientId', label: 'Client ID', secret: false },
-  { name: 'clientSecret', label: 'Client secret', secret: true },
+  { label: 'Client ID', name: 'clientId', secret: false },
+  { label: 'Client secret', name: 'clientSecret', secret: true },
 ] as const satisfies readonly SupabaseOAuthSecretFieldDefinition[];
 
 export const SUPABASE_OAUTH_PROVIDER_DEFINITIONS = {
@@ -42,9 +42,9 @@ export const SUPABASE_OAUTH_PROVIDER_DEFINITIONS = {
     defaultScopes: ['openid', 'email', 'profile'],
     secretFields: SHARED_SECRET_FIELDS,
     runtimeEnvironment: {
-      enabled: 'GOTRUE_EXTERNAL_GOOGLE_ENABLED',
       clientId: 'GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID',
       clientSecret: 'GOTRUE_EXTERNAL_GOOGLE_SECRET',
+      enabled: 'GOTRUE_EXTERNAL_GOOGLE_ENABLED',
       redirectUri: 'GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI',
     },
   },
@@ -54,9 +54,9 @@ export const SUPABASE_OAUTH_PROVIDER_DEFINITIONS = {
     defaultScopes: ['name', 'email'],
     secretFields: SHARED_SECRET_FIELDS,
     runtimeEnvironment: {
-      enabled: 'GOTRUE_EXTERNAL_APPLE_ENABLED',
       clientId: 'GOTRUE_EXTERNAL_APPLE_CLIENT_ID',
       clientSecret: 'GOTRUE_EXTERNAL_APPLE_SECRET',
+      enabled: 'GOTRUE_EXTERNAL_APPLE_ENABLED',
       redirectUri: 'GOTRUE_EXTERNAL_APPLE_REDIRECT_URI',
     },
   },
@@ -80,7 +80,7 @@ export function isSupabaseOAuthProviderId(
 
 export function getSupabaseOAuthProviderDefinition(
   provider: AuthOAuthProviderId,
-): SupabaseOAuthProviderDefinition | null {
+): null | SupabaseOAuthProviderDefinition {
   return isSupabaseOAuthProviderId(provider)
     ? (SUPABASE_OAUTH_PROVIDER_DEFINITION_MAP.get(provider) ?? null)
     : null;
@@ -135,8 +135,8 @@ export function validateSupabaseOAuthSecretPayload(
 }
 
 export function materializeSupabaseOAuthEnvironment(input: {
-  provider: AuthOAuthProviderId;
   payload: SecretPayload;
+  provider: AuthOAuthProviderId;
   redirectUri: string;
 }): SecretStoreResult<Readonly<Record<string, string>>> {
   const definition = getSupabaseOAuthProviderDefinition(input.provider);

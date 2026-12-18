@@ -1,5 +1,6 @@
-import type { AppDeployTargetId } from '@ankhorage/contracts/deploy';
 import { expect, it } from 'bun:test';
+
+import type { AppDeployTargetId } from '@ankhorage/contracts/deploy';
 
 import {
   resolveSupabaseOAuthSetupPlan,

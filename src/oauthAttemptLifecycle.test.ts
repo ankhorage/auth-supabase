@@ -40,8 +40,8 @@ it('keeps an unexpired active attempt recoverably locked', async () => {
     ok: false,
     error: {
       code: 'authorization_failed',
-      recoverable: true,
       message: 'An OAuth authorization attempt is already active.',
+      recoverable: true,
     },
   });
 });

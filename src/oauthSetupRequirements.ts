@@ -19,10 +19,10 @@ export const SUPABASE_OAUTH_SETUP_CAPABILITIES = {
 } as const satisfies AuthOAuthSetupCapabilities;
 
 export function resolveSupabaseOAuthSetupPlan(input: {
-  readonly provider: AuthOAuthProviderId;
-  readonly transport: AuthOAuthTransportId;
   readonly environment: AuthOAuthSetupPlan['environment'];
+  readonly provider: AuthOAuthProviderId;
   readonly targets: AuthOAuthSetupPlan['targets'];
+  readonly transport: AuthOAuthTransportId;
 }): AuthOAuthSetupPlan | null {
   if (input.transport !== 'brokeredRedirect') return null;
 

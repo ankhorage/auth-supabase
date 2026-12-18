@@ -10,7 +10,7 @@ import type { StoredOAuthAttempt } from './oauthTypes.js';
 import { normalizeSupabaseSession } from './session.js';
 
 type SessionResult =
-  { ok: true; data: AuthSession } | { ok: false; result: AuthOAuthCompletionResult };
+  { data: AuthSession; ok: true } | { ok: false; result: AuthOAuthCompletionResult };
 
 /*** Exchanges an OAuth code, persists its session, and verifies the generated profile. */
 export async function exchangeAndPersistOAuthSession(
@@ -91,8 +91,8 @@ async function normalizeExchangeResponse(
 async function readVerifier(
   context: OAuthRuntimeContext,
   attempt: StoredOAuthAttempt,
-): Promise<{ ok: true; data: string } | { ok: false; result: AuthOAuthCompletionResult }> {
-  let verifier: string | null;
+): Promise<{ data: string; ok: true } | { ok: false; result: AuthOAuthCompletionResult }> {
+  let verifier: null | string;
   try {
     verifier = await context.storage.getItem(context.codeVerifierStorageKey);
   } catch {
@@ -127,7 +127,7 @@ async function persistSession(
   context: OAuthRuntimeContext,
   attempt: StoredOAuthAttempt,
   session: AuthSession,
-): Promise<{ ok: true } | { ok: false; result: AuthOAuthCompletionResult }> {
+): Promise<{ ok: false; result: AuthOAuthCompletionResult } | { ok: true }> {
   try {
     await context.persistSession(session);
     return { ok: true };
@@ -150,7 +150,7 @@ async function verifyProfile(
   context: OAuthRuntimeContext,
   attempt: StoredOAuthAttempt,
   session: AuthSession,
-): Promise<{ ok: true } | { ok: false; result: AuthOAuthCompletionResult }> {
+): Promise<{ ok: false; result: AuthOAuthCompletionResult } | { ok: true }> {
   if (context.verifyProfile === undefined) return { ok: true };
   let verification;
   try {

@@ -25,8 +25,9 @@ export function createSupabaseProtectedClientSessionLifecycle(
   return {
     clear: () => clearProtectedClientSession(context, dependencies, state.disable),
     optIn: createOptInOperation(context, dependencies, state.enable),
-    restore: createRestoreOperation(context, dependencies, state.enable, state.disable),
+    restore: createRestoreOperation(context, dependencies, state),
     suspend: () => {
+      state.disable();
       context.replaceSession(null);
       return Promise.resolve({ status: 'suspended' as const });
     },
@@ -39,16 +40,18 @@ function createProtectedSessionState(
   dependencies: ProtectedClientSessionLifecycleDependencies,
 ) {
   let enabled = false;
+  let generation = 0;
   const disable = () => {
     enabled = false;
+    generation += 1;
   };
   context.setProtectedSessionPersistence(async (session) => {
-    if (!enabled) return;
     if (session?.user.id !== dependencies.expectedAccountId) {
       disable();
       await removeProtectedCredential(dependencies);
       return;
     }
+    if (!enabled) return;
     await writeProtectedCredential(dependencies, session);
   });
   return {
@@ -56,6 +59,8 @@ function createProtectedSessionState(
     enable: () => {
       enabled = true;
     },
+    isCurrent: (candidate: number) => candidate === generation,
+    startRestore: () => generation,
   };
 }
 
@@ -86,19 +91,20 @@ function createOptInOperation(
 function createRestoreOperation(
   context: AuthOperationContext,
   dependencies: ProtectedClientSessionLifecycleDependencies,
-  enable: () => void,
-  disable: () => void,
+  state: ReturnType<typeof createProtectedSessionState>,
 ): ProtectedClientSessionLifecyclePort['restore'] {
   return async (input) => {
     if (input.interaction === 'background') return { status: 'interaction_required' };
     if (!hasRequiredProtection(dependencies)) return { status: 'protection_unsatisfied' };
+    const generation = state.startRestore();
     const credential = await readProtectedCredential(dependencies);
+    if (!state.isCurrent(generation)) return cancelledResult();
     if (!credential.ok) return credential.result;
     if (credential.data === undefined) return { status: 'not_enabled' };
     if (credential.data.accountId !== dependencies.expectedAccountId) {
-      return clearMismatchedProtectedCredential(context, dependencies, disable);
+      return clearMismatchedProtectedCredential(context, dependencies, state.disable);
     }
-    return restoreSupabaseSession(context, dependencies, credential.data, enable);
+    return restoreSupabaseSession(context, dependencies, credential.data, state, generation);
   };
 }
 
@@ -132,30 +138,48 @@ async function restoreSupabaseSession(
   context: AuthOperationContext,
   dependencies: ProtectedClientSessionLifecycleDependencies,
   credential: ProtectedSessionCredential,
-  enable: () => void,
+  state: ReturnType<typeof createProtectedSessionState>,
+  generation: number,
 ): Promise<ProtectedClientSessionRestoreResult> {
   try {
     const response = await context.request('token?grant_type=refresh_token', {
       body: { refresh_token: credential.refreshToken },
     });
     const body = await readResponseBody(response);
+    if (!state.isCurrent(generation)) return cancelledResult();
     if (!response.ok) return providerFailure(mapSupabaseError(response, body).code);
     const session = normalizeSupabaseSession(body);
     if (session === null) return { status: 'rejected', error: { code: 'provider_rejected' } };
     if (session.user.id !== dependencies.expectedAccountId) {
-      return await clearMismatchedProtectedCredential(context, dependencies, enable);
+      return await clearMismatchedProtectedCredential(context, dependencies, state.disable);
     }
     try {
+      if (!state.isCurrent(generation)) return cancelledResult();
       await writeProtectedCredential(dependencies, session);
     } catch {
       context.replaceSession(null);
       return failedResult();
     }
-    enable();
+    if (!state.isCurrent(generation)) {
+      await removeStaleRestoredCredential(dependencies);
+      return cancelledResult();
+    }
+    state.enable();
     context.replaceSession(session);
     return { status: 'restored', user: protectedAccount(session) };
   } catch {
     return failedResult();
+  }
+}
+
+/*** Remove a credential written by a restore that was invalidated while persistence was pending. */
+async function removeStaleRestoredCredential(
+  dependencies: ProtectedClientSessionLifecycleDependencies,
+): Promise<void> {
+  try {
+    await removeProtectedCredential(dependencies);
+  } catch {
+    // The lifecycle remains fail-closed because its invalidated session is never attached.
   }
 }
 
@@ -179,7 +203,7 @@ async function clearMismatchedProtectedCredential(
 async function readProtectedCredential(
   dependencies: ProtectedClientSessionLifecycleDependencies,
 ): Promise<
-  | { readonly ok: true; readonly data: ProtectedSessionCredential | undefined }
+  | { readonly data: ProtectedSessionCredential | undefined; readonly ok: true }
   | { readonly ok: false; readonly result: ProtectedClientSessionRestoreResult }
 > {
   try {
@@ -224,7 +248,7 @@ async function removeProtectedCredential(
 }
 
 /*** Parse the private protected-store payload without accepting arbitrary serialized credentials. */
-function parseProtectedCredential(value: string | undefined): ProtectedSessionCredential | null {
+function parseProtectedCredential(value: string | undefined): null | ProtectedSessionCredential {
   if (value === undefined) return null;
   try {
     const parsed: unknown = JSON.parse(value);
@@ -259,6 +283,11 @@ function hasRequiredProtection(dependencies: ProtectedClientSessionLifecycleDepe
 /*** Return a normalized operation failure without a provider cause or credential. */
 function failedResult() {
   return { status: 'failed' as const, error: { code: 'operation_failed' as const } };
+}
+
+/*** Report a lifecycle operation invalidated by suspend, clear, logout, or account switching. */
+function cancelledResult() {
+  return { status: 'cancelled' as const };
 }
 
 /*** Map provider rejections while keeping all provider detail private. */

@@ -1,7 +1,7 @@
 export interface FetchCall {
-  url: string;
   body: unknown;
   headers: Record<string, string>;
+  url: string;
 }
 
 export function createFetch(responses: Response[], calls: FetchCall[] = []): typeof fetch {
@@ -38,9 +38,9 @@ export function jsonResponse(body: unknown, init: ResponseInit = {}): Response {
 
 export function authSessionResponse(input: {
   accessToken: string;
+  email: string;
   refreshToken: string;
   userId: string;
-  email: string;
   expiresAt?: number;
 }): Response {
   return jsonResponse({

@@ -12,7 +12,7 @@ import type { CreateSupabaseOAuthAdapterInput } from './oauthTypes.js';
 /*** Create the Supabase implementations of the neutral OAuth port operations. */
 export function createSupabaseOAuthAdapter(
   input: CreateSupabaseOAuthAdapterInput,
-): Pick<AuthPort, 'startAuthorization' | 'completeAuthorization'> {
+): Pick<AuthPort, 'completeAuthorization' | 'startAuthorization'> {
   const context = createOAuthRuntimeContext(input);
   const completeAuthorization = createCompletionRunner(context);
   return {
@@ -26,7 +26,7 @@ export function createSupabaseOAuthAdapter(
 function createCompletionRunner(
   context: ReturnType<typeof createOAuthRuntimeContext>,
 ): (input: CompleteOAuthAuthorizationInput) => Promise<AuthOAuthCompletionResult> {
-  let activeCompletion: Promise<void> | null = null;
+  let activeCompletion: null | Promise<void> = null;
   return async (input) => {
     while (activeCompletion !== null) await activeCompletion;
     let releaseCompletion: (() => void) | undefined;

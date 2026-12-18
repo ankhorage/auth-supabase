@@ -41,7 +41,7 @@ it('starts with one canonical S256 PKCE flow', async () => {
     session: {
       accessToken: 'access-token',
       refreshToken: 'refresh-token',
-      user: { id: 'user-1', email: 'person@example.com' },
+      user: { email: 'person@example.com', id: 'user-1' },
     },
   });
   expect(calls).toHaveLength(1);

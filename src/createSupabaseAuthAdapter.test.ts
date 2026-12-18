@@ -1,5 +1,6 @@
-import type { AuthPort } from '@ankhorage/auth';
 import { expect, it } from 'bun:test';
+
+import type { AuthPort } from '@ankhorage/auth';
 
 import { createSupabaseAuthAdapter } from './createSupabaseAuthAdapter.js';
 import {
@@ -37,8 +38,8 @@ it('returns an AuthPort-compatible object without legacy support flags', () => {
         expires_in: 3600,
         token_type: 'bearer',
         user: {
-          id: 'user-1',
           email: 'user@example.com',
+          id: 'user-1',
         },
       }),
     ]),
@@ -121,8 +122,8 @@ it('uses the default global fetch for email and password sign-in', async () => {
         expires_in: 3600,
         token_type: 'bearer',
         user: {
-          id: 'default-user',
           email: 'default@example.com',
+          id: 'default-user',
         },
       }),
     ],
@@ -146,8 +147,8 @@ it('uses the default global fetch for email and password sign-in', async () => {
         accessToken: 'default-access-token',
         refreshToken: 'default-refresh-token',
         user: {
-          id: 'default-user',
           email: 'default@example.com',
+          id: 'default-user',
         },
       },
     });
@@ -189,8 +190,8 @@ it('calls the default global fetch with the global receiver', async () => {
         accessToken: 'receiver-access-token',
         refreshToken: 'receiver-refresh-token',
         user: {
-          id: 'receiver-user',
           email: 'receiver@example.com',
+          id: 'receiver-user',
         },
       },
     });
@@ -235,8 +236,8 @@ it('uses the default global fetch for email and password sign-up', async () => {
         accessToken: 'signup-default-access-token',
         refreshToken: 'signup-default-refresh-token',
         user: {
-          id: 'signup-default-user',
           email: 'signup-default@example.com',
+          id: 'signup-default-user',
         },
       },
     });

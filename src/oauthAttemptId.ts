@@ -5,10 +5,10 @@ const RANDOM_CHUNK_RANGE = 0x1_0000_0000;
 let fallbackSequence = 0;
 
 interface OAuthAttemptIdRuntime {
-  readonly randomUuid?: () => string;
-  readonly fillRandomBytes?: (bytes: Uint8Array) => void;
   readonly now: () => number;
   readonly random: () => number;
+  readonly fillRandomBytes?: (bytes: Uint8Array) => void;
+  readonly randomUuid?: () => string;
 }
 
 export function createOAuthAttemptId(

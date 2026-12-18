@@ -1,5 +1,6 @@
-import type { ProtectedStorePort } from '@ankhorage/store';
 import { expect, it } from 'bun:test';
+
+import type { ProtectedStorePort } from '@ankhorage/store';
 
 import { createSupabaseAuthAdapter } from './createSupabaseAuthAdapter.js';
 import {
@@ -48,7 +49,7 @@ it('restores only in the foreground, refreshes the credential, and exposes no se
 
   expect(restored).toEqual({
     status: 'restored',
-    user: { id: 'account-a', email: 'account-a@example.com' },
+    user: { email: 'account-a@example.com', id: 'account-a' },
   });
   expect(JSON.stringify(restored)).not.toContain('new-refresh');
   expect(protectedStore.values.get(PROTECTED_SESSION_KEY)).toContain('new-refresh-account-a');
@@ -90,6 +91,89 @@ it('suspends local access without deleting the protected credential and logout c
   expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
 });
 
+it('clears a persisted credential on sign-out and before an account mismatch can be replaced', async () => {
+  const protectedStore = createProtectedStore({
+    [PROTECTED_SESSION_KEY]: JSON.stringify({ accountId: 'account-a', refreshToken: 'refresh-a' }),
+  });
+  const adapter = createAdapter(protectedStore.store, createMemoryStorage(), [
+    sessionResponse('account-b'),
+    jsonResponse({}),
+    sessionResponse('account-a'),
+  ]);
+
+  expect(await adapter.signOut()).toEqual({ ok: true });
+  expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
+
+  await adapter.signIn({
+    identifier: { kind: 'email', value: 'account-b@example.com' },
+    password: 'password',
+  });
+  await adapter.signOut();
+  await adapter.signIn({
+    identifier: { kind: 'email', value: 'account-a@example.com' },
+    password: 'password',
+  });
+
+  expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
+});
+
+it('does not re-enable protected persistence after a refreshed account mismatch', async () => {
+  const protectedStore = createProtectedStore({
+    [PROTECTED_SESSION_KEY]: JSON.stringify({ accountId: 'account-a', refreshToken: 'refresh-a' }),
+  });
+  const adapter = createAdapter(protectedStore.store, createMemoryStorage(), [
+    sessionResponse('account-b'),
+    sessionResponse('account-a'),
+  ]);
+  const lifecycle = requireLifecycle(adapter);
+
+  expect(await lifecycle.restore({ interaction: 'foreground' })).toEqual({
+    status: 'account_mismatch',
+  });
+  await adapter.signIn({
+    identifier: { kind: 'email', value: 'account-a@example.com' },
+    password: 'password',
+  });
+
+  expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
+});
+
+it('does not attach or persist a restore that completes after suspension', async () => {
+  const protectedStore = createProtectedStore({
+    [PROTECTED_SESSION_KEY]: JSON.stringify({ accountId: 'account-a', refreshToken: 'refresh-a' }),
+  });
+  const deferred = createDeferredFetch();
+  const adapter = createAdapter(protectedStore.store, createMemoryStorage(), [], deferred.fetch);
+  const lifecycle = requireLifecycle(adapter);
+  const restore = lifecycle.restore({ interaction: 'foreground' });
+
+  await deferred.started;
+  expect(await lifecycle.suspend()).toEqual({ status: 'suspended' });
+  deferred.resolve(sessionResponse('account-a', 'new'));
+
+  expect(await restore).toEqual({ status: 'cancelled' });
+  expect(await adapter.getSession()).toEqual({ ok: true, data: null });
+  expect(protectedStore.values.get(PROTECTED_SESSION_KEY)).toContain('refresh-a');
+});
+
+it('does not attach or persist a restore that completes after clearing', async () => {
+  const protectedStore = createProtectedStore({
+    [PROTECTED_SESSION_KEY]: JSON.stringify({ accountId: 'account-a', refreshToken: 'refresh-a' }),
+  });
+  const deferred = createDeferredFetch();
+  const adapter = createAdapter(protectedStore.store, createMemoryStorage(), [], deferred.fetch);
+  const lifecycle = requireLifecycle(adapter);
+  const restore = lifecycle.restore({ interaction: 'foreground' });
+
+  await deferred.started;
+  expect(await lifecycle.clear({ reason: 'sign_out' })).toEqual({ status: 'cleared' });
+  deferred.resolve(sessionResponse('account-a', 'new'));
+
+  expect(await restore).toEqual({ status: 'cancelled' });
+  expect(await adapter.getSession()).toEqual({ ok: true, data: null });
+  expect(protectedStore.values.has(PROTECTED_SESSION_KEY)).toBe(false);
+});
+
 it('fails closed for unsupported protection, unavailable reads, and rejected refreshes', async () => {
   const unsupported = createProtectedStore({}, 'not-required');
   const adapter = createAdapter(unsupported.store, createMemoryStorage(), []);
@@ -121,14 +205,31 @@ function createAdapter(
   store: ProtectedStorePort,
   storage: ReturnType<typeof createMemoryStorage>,
   responses: Response[],
+  fetch: typeof globalThis.fetch = createFetch(responses),
 ) {
   return createSupabaseAuthAdapter({
     url: 'https://example.supabase.co',
     anonKey: 'anon',
     storage,
-    fetch: createFetch(responses),
+    fetch,
     protectedClientSession: { expectedAccountId: 'account-a', store },
   });
+}
+
+function createDeferredFetch() {
+  const pending = Promise.withResolvers<Response>();
+  const started = Promise.withResolvers<void>();
+  return {
+    fetch: Object.assign(
+      () => {
+        started.resolve();
+        return pending.promise;
+      },
+      { preconnect: globalThis.fetch.preconnect },
+    ) as typeof fetch,
+    resolve: pending.resolve,
+    started: started.promise,
+  };
 }
 
 function createProtectedStore(

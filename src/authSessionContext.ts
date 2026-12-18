@@ -13,15 +13,15 @@ export interface AuthOperationContext {
   readonly persistSessionSafely: (session: AuthSession | null) => Promise<AuthAdapterError | null>;
   readonly readStoredSession: () => Promise<AuthSession | null>;
   readonly replaceSession: (session: AuthSession | null) => void;
+  readonly request: (path: string, options?: AuthRequestOptions) => Promise<Response>;
   readonly setProtectedSessionPersistence: (
     persistence: (session: AuthSession | null) => Promise<void>,
   ) => void;
-  readonly request: (path: string, options?: AuthRequestOptions) => Promise<Response>;
 }
 
 interface AuthRequestOptions {
-  readonly body?: Record<string, unknown>;
   readonly accessToken?: string;
+  readonly body?: Record<string, unknown>;
   readonly redirectTo?: string;
 }
 

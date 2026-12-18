@@ -46,8 +46,8 @@ it('uses the active runtime global fetch after default adapter creation', async 
         accessToken: 'active-access-token',
         refreshToken: 'active-refresh-token',
         user: {
-          id: 'active-user',
           email: 'active@example.com',
+          id: 'active-user',
         },
       },
     });
@@ -73,8 +73,8 @@ it('keeps an explicit custom fetch stable when the global fetch changes', async 
         expires_in: 3600,
         token_type: 'bearer',
         user: {
-          id: 'custom-user',
           email: 'custom@example.com',
+          id: 'custom-user',
         },
       }),
     ],
@@ -182,8 +182,8 @@ it('normalizes a sign-up response with a session', async () => {
       refreshToken: 'new-refresh-token',
       expiresAt: supabaseExpiresAtSeconds * 1000,
       user: {
-        id: 'user-2',
         email: 'new@example.com',
+        id: 'user-2',
       },
     },
   });

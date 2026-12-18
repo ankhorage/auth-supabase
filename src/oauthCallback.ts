@@ -11,9 +11,9 @@ import type { StoredOAuthAttempt } from './oauthTypes.js';
 const CALLBACK_PARAMS = new Set(['code', 'error', 'error_code', 'error_description']);
 
 type ParsedCallback =
-  | { type: 'code'; code: string }
-  | { type: 'cancelled' }
-  | { type: 'error'; result: AuthOAuthCompletionResult };
+  | { code: string; type: 'code' }
+  | { result: AuthOAuthCompletionResult; type: 'error' }
+  | { type: 'cancelled' };
 
 /*** Validates an OAuth replay against the callback fingerprint stored for its attempt. */
 export function completeOAuthReplay(
@@ -65,7 +65,7 @@ export function parseCallback(rawCallbackUrl: string, attempt: StoredOAuthAttemp
 export function invalidCallback(
   provider: SupabaseOAuthProviderId,
   message: string,
-): { type: 'error'; result: AuthOAuthCompletionResult } {
+): { result: AuthOAuthCompletionResult; type: 'error' } {
   return {
     type: 'error',
     result: oauthCompletionError('invalid_callback', 'callback', message, provider, true),
@@ -116,7 +116,7 @@ function classifyProviderError(
 function parseCallbackLocations(
   rawCallbackUrl: string,
   rawRedirectUri: string,
-): { callback: URL; redirect: URL } | null {
+): null | { callback: URL; redirect: URL } {
   try {
     return { callback: new URL(rawCallbackUrl), redirect: new URL(rawRedirectUri) };
   } catch {
@@ -136,7 +136,7 @@ function sameCallbackLocation(callback: URL, redirect: URL): boolean {
 
 function replayMismatch(
   provider: SupabaseOAuthProviderId,
-  subject: 'response' | 'callback',
+  subject: 'callback' | 'response',
 ): AuthOAuthCompletionResult {
   return invalidCallback(
     provider,

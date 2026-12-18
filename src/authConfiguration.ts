@@ -17,16 +17,16 @@ import type {
 const DEFAULT_STORAGE_KEY = 'ankhorage.supabase-auth.session';
 
 export interface RequiredSupabaseAuthConfig {
-  readonly url: string;
   readonly anonKey: string;
   readonly fetch: SupabaseAuthFetch;
-  readonly storage?: SupabaseAuthStorage;
-  readonly storageKey: string;
   readonly oauthProviders: SupabaseOAuthProviderId[];
+  readonly storageKey: string;
+  readonly url: string;
   readonly oauthRandomBytes?: SupabaseAuthRandomBytes;
-  readonly profileVerification?: SupabaseAuthProfileVerificationConfig;
   readonly onOAuthLifecycleEvent?: SupabaseOAuthLifecycleObserver;
+  readonly profileVerification?: SupabaseAuthProfileVerificationConfig;
   readonly protectedClientSession?: SupabaseAuthConfig['protectedClientSession'];
+  readonly storage?: SupabaseAuthStorage;
 }
 
 export function validateSupabaseAuthConfig(config: SupabaseAuthConfig): RequiredSupabaseAuthConfig {
