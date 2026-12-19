@@ -1,5 +1,7 @@
-import type { ServerCallerAuthenticationPort } from '@ankhorage/auth';
-import type { ProtectedClientSessionLifecycleDependencies } from '@ankhorage/auth';
+import type {
+  ProtectedClientSessionLifecycleDependencies,
+  ServerCallerAuthenticationPort,
+} from '@ankhorage/auth';
 import type {
   AuthOAuthErrorCode,
   AuthOAuthErrorStage,
@@ -69,6 +71,11 @@ export type SupabaseOAuthLifecycleObserver = (
   event: SupabaseOAuthLifecycleEvent,
 ) => Promise<void> | void;
 
+/** Select protected-session persistence that is bound after the authenticated account is known. */
+interface SupabaseDeferredProtectedClientSession {
+  readonly mode: 'deferred';
+}
+
 export interface SupabaseAuthConfig {
   anonKey: string;
   url: string;
@@ -77,8 +84,9 @@ export interface SupabaseAuthConfig {
   oauthRandomBytes?: SupabaseAuthRandomBytes;
   onOAuthLifecycleEvent?: SupabaseOAuthLifecycleObserver;
   profileVerification?: SupabaseAuthProfileVerificationConfig;
-  /** Enables authenticated protected-session persistence through the host-owned protected store. */
-  protectedClientSession?: ProtectedClientSessionLifecycleDependencies;
+  /** Select protected-session persistence with either cold-start dependencies or deferred binding. */
+  protectedClientSession?:
+    ProtectedClientSessionLifecycleDependencies | SupabaseDeferredProtectedClientSession;
   storage?: SupabaseAuthStorage;
   storageKey?: string;
 }

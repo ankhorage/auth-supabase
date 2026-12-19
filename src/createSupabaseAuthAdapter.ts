@@ -1,4 +1,8 @@
-import type { AuthPort, ProtectedClientSessionLifecyclePort } from '@ankhorage/auth';
+import type {
+  AuthPort,
+  CreateProtectedClientSessionLifecycle,
+  ProtectedClientSessionLifecyclePort,
+} from '@ankhorage/auth';
 import type { AuthSession } from '@ankhorage/contracts/auth';
 
 import {
@@ -24,6 +28,7 @@ import { createSupabaseOAuthProfileVerifier } from './profileVerification.js';
 import type { SupabaseAuthConfig, SupabaseOAuthProfileVerifier } from './types.js';
 
 export type SupabaseAuthAdapter = AuthPort & {
+  readonly createProtectedClientSessionLifecycle?: CreateProtectedClientSessionLifecycle;
   readonly protectedClientSession?: ProtectedClientSessionLifecyclePort;
 };
 
@@ -43,15 +48,42 @@ export function createSupabaseAuthAdapter(config: SupabaseAuthConfig): SupabaseA
     startAuthorization: oauth.startAuthorization,
     completeAuthorization: oauth.completeAuthorization,
   };
-  return normalizedConfig.protectedClientSession === undefined
-    ? adapter
-    : {
-        ...adapter,
-        protectedClientSession: createSupabaseProtectedClientSessionLifecycle(
-          context,
-          normalizedConfig.protectedClientSession,
-        ),
-      };
+  return { ...adapter, ...createProtectedClientSessionComposition(context, normalizedConfig) };
+}
+
+/*** Compose either the configured cold-start lifecycle or one deferred protected-session binding. */
+function createProtectedClientSessionComposition(
+  context: AuthOperationContext,
+  config: RequiredSupabaseAuthConfig,
+): Pick<SupabaseAuthAdapter, 'createProtectedClientSessionLifecycle' | 'protectedClientSession'> {
+  const { protectedClientSession } = config;
+  if (protectedClientSession === undefined) return {};
+  if (isDeferredProtectedClientSession(protectedClientSession)) {
+    let bound = false;
+    return {
+      createProtectedClientSessionLifecycle: (dependencies) => {
+        if (bound) throw new Error('A protected client-session lifecycle is already bound.');
+        bound = true;
+        return createSupabaseProtectedClientSessionLifecycle(context, dependencies);
+      },
+    };
+  }
+  return {
+    protectedClientSession: createSupabaseProtectedClientSessionLifecycle(
+      context,
+      protectedClientSession,
+    ),
+  };
+}
+
+/*** Identify the protected-session mode that waits for a verified account before host binding. */
+function isDeferredProtectedClientSession(
+  protectedClientSession: NonNullable<SupabaseAuthConfig['protectedClientSession']>,
+): protectedClientSession is Extract<
+  NonNullable<SupabaseAuthConfig['protectedClientSession']>,
+  { readonly mode: 'deferred' }
+> {
+  return 'mode' in protectedClientSession;
 }
 
 /*** Create OAuth port operations from the configured Supabase provider set. */
