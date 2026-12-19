@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.2.2",
+      "value": "v2.3.0",
       "color": "cb3837"
     },
     {
@@ -572,7 +572,7 @@
       "modulePath": "src/createSupabaseAuthAdapter.ts",
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 31,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -872,7 +872,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 21,
+        "line": 23,
         "column": 14
       },
       "exportPaths": [
@@ -960,7 +960,7 @@
       "modulePath": "src/createSupabaseAuthAdapter.ts",
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 26,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -982,7 +982,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 72,
+        "line": 79,
         "column": 1
       },
       "exportPaths": [
@@ -1041,7 +1041,7 @@
         {
           "name": "protectedClientSession",
           "kind": "property",
-          "type": "ProtectedClientSessionLifecycleDependencies | undefined",
+          "type": "ProtectedClientSessionLifecycleDependencies | SupabaseDeferredProtectedClientSession | undefined",
           "required": false,
           "description": null
         },
@@ -1080,7 +1080,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 96,
+        "line": 104,
         "column": 1
       },
       "exportPaths": [
@@ -1102,7 +1102,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 28,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -1124,7 +1124,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 30,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -1175,7 +1175,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 13,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -1197,7 +1197,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 15,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -1241,7 +1241,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 56,
+        "line": 58,
         "column": 1
       },
       "exportPaths": [
@@ -1301,7 +1301,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 68,
+        "line": 70,
         "column": 1
       },
       "exportPaths": [
@@ -1323,7 +1323,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 53,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -1345,7 +1345,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 41,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -1389,7 +1389,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 47,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -1411,7 +1411,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 49,
+        "line": 51,
         "column": 1
       },
       "exportPaths": [
@@ -1633,7 +1633,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 108,
+        "line": 116,
         "column": 1
       },
       "exportPaths": [
@@ -1670,7 +1670,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 87,
+        "line": 95,
         "column": 1
       },
       "exportPaths": [
@@ -1714,7 +1714,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 94,
+        "line": 102,
         "column": 1
       },
       "exportPaths": [
@@ -2203,7 +2203,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 31,
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedClientSessionComposition",
+      "description": "Compose either the configured cold-start lifecycle or one deferred protected-session binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseAuthAdapter.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDeferredProtectedClientSession",
+      "description": "Identify the protected-session mode that waits for a verified account before host binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseAuthAdapter.ts",
+        "line": 80,
         "column": 1
       }
     },
@@ -2214,7 +2236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 58,
+        "line": 90,
         "column": 1
       }
     },
@@ -2225,7 +2247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 79,
+        "line": 111,
         "column": 1
       }
     },
@@ -2236,7 +2258,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 106,
+        "line": 138,
         "column": 1
       }
     },
@@ -2247,7 +2269,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 113,
+        "line": 145,
         "column": 1
       }
     },
@@ -2258,7 +2280,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 125,
+        "line": 157,
         "column": 1
       }
     },
@@ -4913,6 +4935,24 @@
       },
       {
         "fromSymbol": "createSupabaseAuthAdapter",
+        "toSymbol": "createProtectedClientSessionComposition",
+        "callExpression": "createProtectedClientSessionComposition",
+        "sourcePath": "src/createSupabaseAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createProtectedClientSessionComposition",
+        "toSymbol": "isDeferredProtectedClientSession",
+        "callExpression": "isDeferredProtectedClientSession",
+        "sourcePath": "src/createSupabaseAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createProtectedClientSessionLifecycle",
+        "toSymbol": "createSupabaseProtectedClientSessionLifecycle",
+        "callExpression": "createSupabaseProtectedClientSessionLifecycle",
+        "sourcePath": "src/createSupabaseAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createProtectedClientSessionComposition",
         "toSymbol": "createSupabaseProtectedClientSessionLifecycle",
         "callExpression": "createSupabaseProtectedClientSessionLifecycle",
         "sourcePath": "src/createSupabaseAuthAdapter.ts"
@@ -6760,6 +6800,11 @@
       {
         "fromSymbol": "SupabaseAuthConfig",
         "toType": "SupabaseAuthStorage",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "SupabaseAuthConfig",
+        "toType": "SupabaseDeferredProtectedClientSession",
         "sourcePath": "src/types.ts"
       },
       {

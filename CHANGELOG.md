@@ -1,5 +1,11 @@
 # @ankhorage/supabase-auth
 
+## 2.3.0
+
+### Minor Changes
+
+- 2915d93: Allow protected Supabase client-session lifecycle binding after authenticated sign-in.
+
 ## 2.2.2
 
 ### Patch Changes

@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/createSupabaseAuthAdapter.ts`
-Source: `src/createSupabaseAuthAdapter.ts:31:1`
+Source: `src/createSupabaseAuthAdapter.ts:36:1`
 
 Create a Supabase implementation of the provider-neutral authentication port.
 
@@ -104,7 +104,7 @@ Source: `src/oauthSetupRequirements.ts:21:1`
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:21:14`
+Source: `src/types.ts:23:14`
 
 ## SUPABASE_OAUTH_PROVIDER_DEFINITIONS
 
@@ -128,13 +128,13 @@ Source: `src/oauthSetupRequirements.ts:16:14`
 
 Kind: `unknown`
 Module: `src/createSupabaseAuthAdapter.ts`
-Source: `src/createSupabaseAuthAdapter.ts:26:1`
+Source: `src/createSupabaseAuthAdapter.ts:30:1`
 
 ## SupabaseAuthConfig
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:72:1`
+Source: `src/types.ts:79:1`
 
 ### Members
 
@@ -146,7 +146,7 @@ Source: `src/types.ts:72:1`
 | oauthRandomBytes | property | `SupabaseAuthRandomBytes \| undefined` | no |  |
 | onOAuthLifecycleEvent | property | `SupabaseOAuthLifecycleObserver \| undefined` | no |  |
 | profileVerification | property | `SupabaseAuthProfileVerificationConfig \| undefined` | no |  |
-| protectedClientSession | property | `ProtectedClientSessionLifecycleDependencies \| undefined` | no |  |
+| protectedClientSession | property | `ProtectedClientSessionLifecycleDependencies \| SupabaseDeferredProtectedClientSession \| undefined` | no |  |
 | storage | property | `SupabaseAuthStorage \| undefined` | no |  |
 | storageKey | property | `string \| undefined` | no |  |
 | url | property | `string` | yes |  |
@@ -155,19 +155,19 @@ Source: `src/types.ts:72:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:96:1`
+Source: `src/types.ts:104:1`
 
 ## SupabaseAuthProfileField
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:28:1`
+Source: `src/types.ts:30:1`
 
 ## SupabaseAuthProfileVerificationConfig
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:30:1`
+Source: `src/types.ts:32:1`
 
 ### Members
 
@@ -182,13 +182,13 @@ Source: `src/types.ts:30:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:13:1`
+Source: `src/types.ts:15:1`
 
 ## SupabaseAuthStorage
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:15:1`
+Source: `src/types.ts:17:1`
 
 ### Members
 
@@ -202,7 +202,7 @@ Source: `src/types.ts:15:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:56:1`
+Source: `src/types.ts:58:1`
 
 ### Members
 
@@ -218,19 +218,19 @@ Source: `src/types.ts:56:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:68:1`
+Source: `src/types.ts:70:1`
 
 ## SupabaseOAuthLifecycleStatus
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:53:1`
+Source: `src/types.ts:55:1`
 
 ## SupabaseOAuthProfileVerificationInput
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:41:1`
+Source: `src/types.ts:43:1`
 
 ### Members
 
@@ -244,13 +244,13 @@ Source: `src/types.ts:41:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:47:1`
+Source: `src/types.ts:49:1`
 
 ## SupabaseOAuthProfileVerifier
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:49:1`
+Source: `src/types.ts:51:1`
 
 ## SupabaseOAuthProviderDefinition
 
@@ -313,7 +313,7 @@ Source: `src/oauthProviderDefinitions.ts:7:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:108:1`
+Source: `src/types.ts:116:1`
 
 ### Members
 
@@ -326,7 +326,7 @@ Source: `src/types.ts:108:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:87:1`
+Source: `src/types.ts:95:1`
 
 ### Members
 
@@ -340,7 +340,7 @@ Source: `src/types.ts:87:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:94:1`
+Source: `src/types.ts:102:1`
 
 ## validateSupabaseOAuthSecretPayload
 
