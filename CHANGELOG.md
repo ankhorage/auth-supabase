@@ -1,5 +1,11 @@
 # @ankhorage/supabase-auth
 
+## 2.2.1
+
+### Patch Changes
+
+- 671f632: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.2.0
 
 ### Minor Changes
