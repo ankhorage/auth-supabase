@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.1.1",
+      "value": "v2.2.0",
       "color": "cb3837"
     },
     {
@@ -195,13 +195,27 @@
         "src/authPasswordOperations.ts",
         "src/authSessionContext.ts",
         "src/authSessionOperations.ts",
+        "src/createSupabaseProtectedClientSessionLifecycle.ts",
         "src/oauth.ts",
         "src/oauthErrors.ts",
         "src/profileVerification.ts",
         "src/types.ts"
       ],
       "exports": [
-        "createSupabaseAuthAdapter"
+        "createSupabaseAuthAdapter",
+        "SupabaseAuthAdapter"
+      ]
+    },
+    {
+      "path": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/authSessionContext.ts",
+        "src/errors.ts",
+        "src/session.ts"
+      ],
+      "exports": [
+        "createSupabaseProtectedClientSessionLifecycle"
       ]
     },
     {
@@ -244,6 +258,7 @@
         "SUPABASE_OAUTH_PROVIDER_DEFINITIONS",
         "SUPABASE_OAUTH_PROVIDER_IDS",
         "SUPABASE_OAUTH_SETUP_CAPABILITIES",
+        "SupabaseAuthAdapter",
         "SupabaseAuthConfig",
         "SupabaseAuthErrorCode",
         "SupabaseAuthProfileField",
@@ -557,18 +572,19 @@
       "modulePath": "src/createSupabaseAuthAdapter.ts",
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 26,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "SupabaseAuthAdapter",
         "SupabaseAuthConfig"
       ],
       "signatures": [
         {
-          "label": "(config: SupabaseAuthConfig) => AuthPort",
+          "label": "(config: SupabaseAuthConfig) => SupabaseAuthAdapter",
           "parameters": [
             {
               "name": "config",
@@ -577,7 +593,7 @@
               "description": null
             }
           ],
-          "returnType": "AuthPort",
+          "returnType": "SupabaseAuthAdapter",
           "returnDescription": null
         }
       ],
@@ -607,11 +623,11 @@
       ],
       "signatures": [
         {
-          "label": "(input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }) => SupabaseOAuthProfileVerifier",
+          "label": "(input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }) => SupabaseOAuthProfileVerifier",
           "parameters": [
             {
               "name": "input",
-              "type": "{ url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }",
+              "type": "{ anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }",
               "required": true,
               "description": null
             }
@@ -755,11 +771,11 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(input: { provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }) => SecretStoreResult<Readonly<Record<string, string>>>",
+          "label": "(input: { payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }) => SecretStoreResult<Readonly<Record<string, string>>>",
           "parameters": [
             {
               "name": "input",
-              "type": "{ provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }",
+              "type": "{ payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }",
               "required": true,
               "description": null
             }
@@ -829,11 +845,11 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(input: { readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan[\"environment\"]; readonly targets: AuthOAuthSetupPlan[\"targets\"]; }) => AuthOAuthSetupPlan | null",
+          "label": "(input: { readonly environment: AuthOAuthSetupPlan[\"environment\"]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan[\"targets\"]; readonly transport: AuthOAuthTransportId; }) => AuthOAuthSetupPlan | null",
           "parameters": [
             {
               "name": "input",
-              "type": "{ readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan[\"environment\"]; readonly targets: AuthOAuthSetupPlan[\"targets\"]; }",
+              "type": "{ readonly environment: AuthOAuthSetupPlan[\"environment\"]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan[\"targets\"]; readonly transport: AuthOAuthTransportId; }",
               "required": true,
               "description": null
             }
@@ -856,7 +872,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 20,
+        "line": 21,
         "column": 14
       },
       "exportPaths": [
@@ -934,6 +950,28 @@
       "structuredRows": []
     },
     {
+      "name": "SupabaseAuthAdapter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/createSupabaseAuthAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/createSupabaseAuthAdapter.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "SupabaseAuthConfig",
       "title": null,
       "description": null,
@@ -944,7 +982,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 71,
+        "line": 72,
         "column": 1
       },
       "exportPaths": [
@@ -1001,6 +1039,13 @@
           "description": null
         },
         {
+          "name": "protectedClientSession",
+          "kind": "property",
+          "type": "ProtectedClientSessionLifecycleDependencies | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "storage",
           "kind": "property",
           "type": "SupabaseAuthStorage | undefined",
@@ -1035,7 +1080,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 93,
+        "line": 96,
         "column": 1
       },
       "exportPaths": [
@@ -1057,7 +1102,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -1079,7 +1124,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -1130,7 +1175,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -1152,7 +1197,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -1164,21 +1209,21 @@
         {
           "name": "getItem",
           "kind": "method",
-          "type": "(key: string) => string | Promise<string | null> | null",
+          "type": "(key: string) => null | Promise<null | string> | string",
           "required": true,
           "description": null
         },
         {
           "name": "removeItem",
           "kind": "method",
-          "type": "(key: string) => void | Promise<void>",
+          "type": "(key: string) => Promise<void> | void",
           "required": true,
           "description": null
         },
         {
           "name": "setItem",
           "kind": "method",
-          "type": "(key: string, value: string) => void | Promise<void>",
+          "type": "(key: string, value: string) => Promise<void> | void",
           "required": true,
           "description": null
         }
@@ -1196,7 +1241,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       },
       "exportPaths": [
@@ -1256,7 +1301,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       },
       "exportPaths": [
@@ -1278,7 +1323,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 52,
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -1300,7 +1345,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -1344,7 +1389,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 46,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -1366,7 +1411,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 48,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -1588,7 +1633,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 105,
+        "line": 108,
         "column": 1
       },
       "exportPaths": [
@@ -1625,7 +1670,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 84,
+        "line": 87,
         "column": 1
       },
       "exportPaths": [
@@ -1669,7 +1714,7 @@
       "modulePath": "src/types.ts",
       "sourceLocation": {
         "filePath": "src/types.ts",
-        "line": 91,
+        "line": 94,
         "column": 1
       },
       "exportPaths": [
@@ -1747,11 +1792,11 @@
       ],
       "signatures": [
         {
-          "label": "(input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }) => Promise<SupabaseOAuthProfileVerificationResult>",
+          "label": "(input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }) => Promise<SupabaseOAuthProfileVerificationResult>",
           "parameters": [
             {
               "name": "input",
-              "type": "{ url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }",
+              "type": "{ anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }",
               "required": true,
               "description": null
             }
@@ -1773,7 +1818,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authConfiguration.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       }
     },
@@ -1784,7 +1829,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authConfiguration.ts",
-        "line": 57,
+        "line": 59,
         "column": 1
       }
     },
@@ -1795,7 +1840,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authConfiguration.ts",
-        "line": 68,
+        "line": 70,
         "column": 1
       }
     },
@@ -1806,7 +1851,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authConfiguration.ts",
-        "line": 80,
+        "line": 82,
         "column": 1
       }
     },
@@ -1817,7 +1862,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authConfiguration.ts",
-        "line": 92,
+        "line": 94,
         "column": 1
       }
     },
@@ -1828,7 +1873,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authConfiguration.ts",
-        "line": 99,
+        "line": 101,
         "column": 1
       }
     },
@@ -1971,8 +2016,63 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionContext.ts",
-        "line": 24,
+        "line": 34,
         "column": 1
+      }
+    },
+    {
+      "name": "createSessionPersistence",
+      "description": "Keep paired session state in memory and select ordinary or protected persistence explicitly.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/authSessionContext.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "captureSessionCommit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/authSessionContext.ts",
+        "line": 60,
+        "column": 9
+      }
+    },
+    {
+      "name": "isCurrent",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/authSessionContext.ts",
+        "line": 61,
+        "column": 9
+      }
+    },
+    {
+      "name": "invalidateSessionCommit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/authSessionContext.ts",
+        "line": 62,
+        "column": 9
+      }
+    },
+    {
+      "name": "replaceSession",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/authSessionContext.ts",
+        "line": 65,
+        "column": 9
       }
     },
     {
@@ -1982,19 +2082,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionContext.ts",
-        "line": 29,
+        "line": 69,
         "column": 9
       }
     },
     {
-      "name": "readStoredSession",
-      "description": null,
+      "name": "persistOrdinarySession",
+      "description": "Persist ordinary sessions only when protected-session mode is not configured.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionContext.ts",
-        "line": 38,
-        "column": 9
+        "line": 107,
+        "column": 1
       }
     },
     {
@@ -2004,7 +2104,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionContext.ts",
-        "line": 58,
+        "line": 116,
         "column": 1
       }
     },
@@ -2015,7 +2115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionContext.ts",
-        "line": 70,
+        "line": 128,
         "column": 1
       }
     },
@@ -2026,7 +2126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionContext.ts",
-        "line": 88,
+        "line": 149,
         "column": 1
       }
     },
@@ -2037,7 +2137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionContext.ts",
-        "line": 115,
+        "line": 176,
         "column": 1
       }
     },
@@ -2059,7 +2159,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionOperations.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -2070,7 +2170,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionOperations.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -2081,7 +2181,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionOperations.ts",
-        "line": 56,
+        "line": 64,
         "column": 1
       }
     },
@@ -2092,7 +2192,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/authSessionOperations.ts",
-        "line": 81,
+        "line": 89,
         "column": 1
       }
     },
@@ -2103,7 +2203,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 26,
+        "line": 31,
         "column": 1
       }
     },
@@ -2114,7 +2214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 44,
+        "line": 58,
         "column": 1
       }
     },
@@ -2125,7 +2225,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 65,
+        "line": 79,
         "column": 1
       }
     },
@@ -2136,7 +2236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 92,
+        "line": 106,
         "column": 1
       }
     },
@@ -2147,7 +2247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 99,
+        "line": 113,
         "column": 1
       }
     },
@@ -2158,7 +2258,238 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createSupabaseAuthAdapter.ts",
-        "line": 111,
+        "line": 125,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSupabaseProtectedClientSessionLifecycle",
+      "description": "Create the protected Supabase client-session lifecycle over the paired private session context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSessionState",
+      "description": "Coordinate the protected credential's enabled state with paired session persistence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "start",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 45,
+        "column": 9
+      }
+    },
+    {
+      "name": "invalidate",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 50,
+        "column": 9
+      }
+    },
+    {
+      "name": "createOptInOperation",
+      "description": "Create an opt-in operation that only persists the current matching authenticated account.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRestoreOperation",
+      "description": "Create a foreground-only restore operation over the host-owned protected store.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "clearProtectedClientSession",
+      "description": "Clear a protected credential and always drop the paired in-memory session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 131,
+        "column": 1
+      }
+    },
+    {
+      "name": "readCurrentSession",
+      "description": "Read the existing paired session without exposing ordinary storage in protected mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 147,
+        "column": 1
+      }
+    },
+    {
+      "name": "restoreSupabaseSession",
+      "description": "Restore a protected refresh credential through Supabase and rotate it before attaching a session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "completeProtectedWrite",
+      "description": "Preserve suspended credentials and remove only a late write left by the current clear transition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 193,
+        "column": 1
+      }
+    },
+    {
+      "name": "clearMismatchedProtectedCredential",
+      "description": "Remove a credential that targets a different account before it can be reused.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 204,
+        "column": 1
+      }
+    },
+    {
+      "name": "readProtectedCredential",
+      "description": "Convert a protected store read into a credential-free lifecycle result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 220,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeProtectedCredential",
+      "description": "Persist only a resumable refresh credential in the host-owned protected store.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 245,
+        "column": 1
+      }
+    },
+    {
+      "name": "removeProtectedCredential",
+      "description": "Delete a protected credential without depending on currently available biometric access.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 260,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseProtectedCredential",
+      "description": "Parse the private protected-store payload without accepting arbitrary serialized credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 268,
+        "column": 1
+      }
+    },
+    {
+      "name": "protectedAccount",
+      "description": "Project only the public account fields permitted by the lifecycle contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 283,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasRequiredProtection",
+      "description": "Recognize the only protection level that permits protected session persistence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 296,
+        "column": 1
+      }
+    },
+    {
+      "name": "failedResult",
+      "description": "Return a normalized operation failure without a provider cause or credential.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 301,
+        "column": 1
+      }
+    },
+    {
+      "name": "cancelledResult",
+      "description": "Report a lifecycle operation invalidated by suspend, clear, logout, or account switching.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 306,
+        "column": 1
+      }
+    },
+    {
+      "name": "providerFailure",
+      "description": "Map provider rejections while keeping all provider detail private.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 311,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Identify untrusted parsed protected-store values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "line": 318,
         "column": 1
       }
     },
@@ -2873,7 +3204,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStart.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     },
@@ -2884,7 +3215,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStart.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       }
     },
@@ -2895,7 +3226,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStart.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       }
     },
@@ -2906,7 +3237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStart.ts",
-        "line": 90,
+        "line": 91,
         "column": 1
       }
     },
@@ -2917,7 +3248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStart.ts",
-        "line": 118,
+        "line": 119,
         "column": 1
       }
     },
@@ -2928,7 +3259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStart.ts",
-        "line": 134,
+        "line": 135,
         "column": 1
       }
     },
@@ -2939,7 +3270,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStart.ts",
-        "line": 161,
+        "line": 162,
         "column": 1
       }
     },
@@ -2950,7 +3281,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       }
     },
@@ -2961,7 +3292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       }
     },
@@ -2972,7 +3303,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 66,
+        "line": 67,
         "column": 1
       }
     },
@@ -2983,7 +3314,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 89,
+        "line": 90,
         "column": 1
       }
     },
@@ -2994,7 +3325,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 98,
+        "line": 99,
         "column": 1
       }
     },
@@ -3005,7 +3336,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 111,
+        "line": 112,
         "column": 1
       }
     },
@@ -3016,7 +3347,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 133,
+        "line": 134,
         "column": 1
       }
     },
@@ -3027,7 +3358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 151,
+        "line": 152,
         "column": 1
       }
     },
@@ -3038,7 +3369,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 158,
+        "line": 159,
         "column": 1
       }
     },
@@ -3049,7 +3380,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 173,
+        "line": 174,
         "column": 1
       }
     },
@@ -3060,7 +3391,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 181,
+        "line": 182,
         "column": 1
       }
     },
@@ -3071,7 +3402,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 192,
+        "line": 193,
         "column": 1
       }
     },
@@ -3082,7 +3413,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/oauthStartSupport.ts",
-        "line": 199,
+        "line": 200,
         "column": 1
       }
     },
@@ -3754,6 +4085,11 @@
       },
       {
         "fromPath": "src/createSupabaseAuthAdapter.ts",
+        "toPath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "sourcePath": "src/createSupabaseAuthAdapter.ts"
+      },
+      {
+        "fromPath": "src/createSupabaseAuthAdapter.ts",
         "toPath": "src/oauth.ts",
         "sourcePath": "src/createSupabaseAuthAdapter.ts"
       },
@@ -3771,6 +4107,21 @@
         "fromPath": "src/createSupabaseAuthAdapter.ts",
         "toPath": "src/types.ts",
         "sourcePath": "src/createSupabaseAuthAdapter.ts"
+      },
+      {
+        "fromPath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toPath": "src/authSessionContext.ts",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromPath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toPath": "src/errors.ts",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromPath": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toPath": "src/session.ts",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
       },
       {
         "fromPath": "src/createSupabaseServerCallerAuthenticationPort.ts",
@@ -4261,21 +4612,45 @@
         "sourcePath": "src/authPasswordOperations.ts"
       },
       {
-        "fromSymbol": "persistSession",
-        "toSymbol": "removeItem",
-        "callExpression": "config.storage.removeItem",
-        "sourcePath": "src/authSessionContext.ts"
-      },
-      {
-        "fromSymbol": "persistSession",
-        "toSymbol": "setItem",
-        "callExpression": "config.storage.setItem",
+        "fromSymbol": "createAuthOperationContext",
+        "toSymbol": "createSessionPersistence",
+        "callExpression": "createSessionPersistence",
         "sourcePath": "src/authSessionContext.ts"
       },
       {
         "fromSymbol": "createAuthOperationContext",
         "toSymbol": "createSafeSessionPersistence",
         "callExpression": "createSafeSessionPersistence",
+        "sourcePath": "src/authSessionContext.ts"
+      },
+      {
+        "fromSymbol": "createAuthOperationContext",
+        "toSymbol": "createAuthRequest",
+        "callExpression": "createAuthRequest",
+        "sourcePath": "src/authSessionContext.ts"
+      },
+      {
+        "fromSymbol": "createAuthOperationContext",
+        "toSymbol": "createSessionResponseHandler",
+        "callExpression": "createSessionResponseHandler",
+        "sourcePath": "src/authSessionContext.ts"
+      },
+      {
+        "fromSymbol": "persistSession",
+        "toSymbol": "replaceSession",
+        "callExpression": "replaceSession",
+        "sourcePath": "src/authSessionContext.ts"
+      },
+      {
+        "fromSymbol": "persistSession",
+        "toSymbol": "protectedSessionPersistence",
+        "callExpression": "protectedSessionPersistence",
+        "sourcePath": "src/authSessionContext.ts"
+      },
+      {
+        "fromSymbol": "persistSession",
+        "toSymbol": "persistOrdinarySession",
+        "callExpression": "persistOrdinarySession",
         "sourcePath": "src/authSessionContext.ts"
       },
       {
@@ -4303,15 +4678,15 @@
         "sourcePath": "src/authSessionContext.ts"
       },
       {
-        "fromSymbol": "createAuthOperationContext",
-        "toSymbol": "createAuthRequest",
-        "callExpression": "createAuthRequest",
+        "fromSymbol": "persistOrdinarySession",
+        "toSymbol": "removeItem",
+        "callExpression": "config.storage.removeItem",
         "sourcePath": "src/authSessionContext.ts"
       },
       {
-        "fromSymbol": "createAuthOperationContext",
-        "toSymbol": "createSessionResponseHandler",
-        "callExpression": "createSessionResponseHandler",
+        "fromSymbol": "persistOrdinarySession",
+        "toSymbol": "setItem",
+        "callExpression": "config.storage.setItem",
         "sourcePath": "src/authSessionContext.ts"
       },
       {
@@ -4364,6 +4739,12 @@
       },
       {
         "fromSymbol": "src/authSessionOperations.ts",
+        "toSymbol": "invalidateSessionCommit",
+        "callExpression": "context.invalidateSessionCommit",
+        "sourcePath": "src/authSessionOperations.ts"
+      },
+      {
+        "fromSymbol": "src/authSessionOperations.ts",
         "toSymbol": "signOutProvider",
         "callExpression": "signOutProvider",
         "sourcePath": "src/authSessionOperations.ts"
@@ -4388,6 +4769,12 @@
       },
       {
         "fromSymbol": "src/authSessionOperations.ts",
+        "toSymbol": "captureSessionCommit",
+        "callExpression": "context.captureSessionCommit",
+        "sourcePath": "src/authSessionOperations.ts"
+      },
+      {
+        "fromSymbol": "src/authSessionOperations.ts",
         "toSymbol": "readRefreshSession",
         "callExpression": "readRefreshSession",
         "sourcePath": "src/authSessionOperations.ts"
@@ -4402,6 +4789,12 @@
         "fromSymbol": "src/authSessionOperations.ts",
         "toSymbol": "handleSessionResponse",
         "callExpression": "context.handleSessionResponse",
+        "sourcePath": "src/authSessionOperations.ts"
+      },
+      {
+        "fromSymbol": "src/authSessionOperations.ts",
+        "toSymbol": "isSessionCommitCurrent",
+        "callExpression": "context.isSessionCommitCurrent",
         "sourcePath": "src/authSessionOperations.ts"
       },
       {
@@ -4519,6 +4912,12 @@
         "sourcePath": "src/createSupabaseAuthAdapter.ts"
       },
       {
+        "fromSymbol": "createSupabaseAuthAdapter",
+        "toSymbol": "createSupabaseProtectedClientSessionLifecycle",
+        "callExpression": "createSupabaseProtectedClientSessionLifecycle",
+        "sourcePath": "src/createSupabaseAuthAdapter.ts"
+      },
+      {
         "fromSymbol": "createOAuthOperations",
         "toSymbol": "createDisabledOAuthOperations",
         "callExpression": "createDisabledOAuthOperations",
@@ -4571,6 +4970,330 @@
         "toSymbol": "createSupabaseOAuthProfileVerifier",
         "callExpression": "createSupabaseOAuthProfileVerifier",
         "sourcePath": "src/createSupabaseAuthAdapter.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseProtectedClientSessionLifecycle",
+        "toSymbol": "createProtectedSessionState",
+        "callExpression": "createProtectedSessionState",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "clearProtectedClientSession",
+        "callExpression": "clearProtectedClientSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseProtectedClientSessionLifecycle",
+        "toSymbol": "createOptInOperation",
+        "callExpression": "createOptInOperation",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "createSupabaseProtectedClientSessionLifecycle",
+        "toSymbol": "createRestoreOperation",
+        "callExpression": "createRestoreOperation",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "suspend",
+        "toSymbol": "suspend",
+        "callExpression": "state.suspend",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "suspend",
+        "toSymbol": "replaceSession",
+        "callExpression": "context.replaceSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "invalidate",
+        "toSymbol": "invalidateSessionCommit",
+        "callExpression": "context.invalidateSessionCommit",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "createProtectedSessionState",
+        "toSymbol": "setProtectedSessionPersistence",
+        "callExpression": "context.setProtectedSessionPersistence",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "invalidate",
+        "callExpression": "invalidate",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "removeProtectedCredential",
+        "callExpression": "removeProtectedCredential",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "start",
+        "callExpression": "start",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "writeProtectedCredential",
+        "callExpression": "writeProtectedCredential",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "completeProtectedWrite",
+        "callExpression": "completeProtectedWrite",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "invalidate",
+        "callExpression": "invalidate",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "suspend",
+        "toSymbol": "invalidate",
+        "callExpression": "invalidate",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "completeWrite",
+        "toSymbol": "completeProtectedWrite",
+        "callExpression": "completeProtectedWrite",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "hasRequiredProtection",
+        "callExpression": "hasRequiredProtection",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "readCurrentSession",
+        "callExpression": "readCurrentSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "start",
+        "callExpression": "state.start",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "completeWrite",
+        "callExpression": "state.completeWrite",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "enable",
+        "callExpression": "state.enable",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "readProtectedCredential",
+        "callExpression": "readProtectedCredential",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "isCurrent",
+        "callExpression": "state.isCurrent",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "cancelledResult",
+        "callExpression": "cancelledResult",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "clearMismatchedProtectedCredential",
+        "callExpression": "clearMismatchedProtectedCredential",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "src/createSupabaseProtectedClientSessionLifecycle.ts",
+        "toSymbol": "restoreSupabaseSession",
+        "callExpression": "restoreSupabaseSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearProtectedClientSession",
+        "toSymbol": "disable",
+        "callExpression": "disable",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearProtectedClientSession",
+        "toSymbol": "replaceSession",
+        "callExpression": "context.replaceSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearProtectedClientSession",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "readCurrentSession",
+        "toSymbol": "readStoredSession",
+        "callExpression": "context.readStoredSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "request",
+        "callExpression": "context.request",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "readResponseBody",
+        "callExpression": "readResponseBody",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "isCurrent",
+        "callExpression": "state.isCurrent",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "cancelledResult",
+        "callExpression": "cancelledResult",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "providerFailure",
+        "callExpression": "providerFailure",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "mapSupabaseError",
+        "callExpression": "mapSupabaseError",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "normalizeSupabaseSession",
+        "callExpression": "normalizeSupabaseSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "clearMismatchedProtectedCredential",
+        "callExpression": "clearMismatchedProtectedCredential",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "start",
+        "callExpression": "state.start",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "writeProtectedCredential",
+        "callExpression": "writeProtectedCredential",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "completeWrite",
+        "callExpression": "state.completeWrite",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "replaceSession",
+        "callExpression": "context.replaceSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "enable",
+        "callExpression": "state.enable",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "restoreSupabaseSession",
+        "toSymbol": "protectedAccount",
+        "callExpression": "protectedAccount",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "completeProtectedWrite",
+        "toSymbol": "removeProtectedCredential",
+        "callExpression": "removeProtectedCredential",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearMismatchedProtectedCredential",
+        "toSymbol": "disable",
+        "callExpression": "disable",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearMismatchedProtectedCredential",
+        "toSymbol": "replaceSession",
+        "callExpression": "context.replaceSession",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "clearMismatchedProtectedCredential",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "readProtectedCredential",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "readProtectedCredential",
+        "toSymbol": "parseProtectedCredential",
+        "callExpression": "parseProtectedCredential",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "parseProtectedCredential",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
+      },
+      {
+        "fromSymbol": "providerFailure",
+        "toSymbol": "failedResult",
+        "callExpression": "failedResult",
+        "sourcePath": "src/createSupabaseProtectedClientSessionLifecycle.ts"
       },
       {
         "fromSymbol": "createSupabaseServerCallerAuthenticationPort",
@@ -5866,7 +6589,7 @@
     "typeReferences": [
       {
         "fromSymbol": "createSupabaseAuthAdapter",
-        "toType": "AuthPort",
+        "toType": "SupabaseAuthAdapter",
         "sourcePath": "src/createSupabaseAuthAdapter.ts"
       },
       {
@@ -6012,6 +6735,11 @@
       {
         "fromSymbol": "SupabaseAuthConfig",
         "toType": "AuthOAuthProviderId",
+        "sourcePath": "src/types.ts"
+      },
+      {
+        "fromSymbol": "SupabaseAuthConfig",
+        "toType": "ProtectedClientSessionLifecycleDependencies",
         "sourcePath": "src/types.ts"
       },
       {

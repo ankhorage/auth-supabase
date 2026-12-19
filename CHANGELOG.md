@@ -1,5 +1,11 @@
 # @ankhorage/supabase-auth
 
+## 2.2.0
+
+### Minor Changes
+
+- a8d5d86: Add opt-in protected Supabase client-session lifecycle support with account isolation and refresh-token rotation.
+
 ## 2.1.1
 
 ### Patch Changes

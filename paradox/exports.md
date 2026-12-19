@@ -4,15 +4,15 @@
 
 Kind: `function`
 Module: `src/createSupabaseAuthAdapter.ts`
-Source: `src/createSupabaseAuthAdapter.ts:26:1`
+Source: `src/createSupabaseAuthAdapter.ts:31:1`
 
 Create a Supabase implementation of the provider-neutral authentication port.
 
 ### Signatures
 
-- `(config: SupabaseAuthConfig) => AuthPort`
+- `(config: SupabaseAuthConfig) => SupabaseAuthAdapter`
   - config: `SupabaseAuthConfig`
-  - returns: `AuthPort`
+  - returns: `SupabaseAuthAdapter`
 
 ## createSupabaseOAuthProfileVerifier
 
@@ -22,8 +22,8 @@ Source: `src/profileVerification.ts:33:1`
 
 ### Signatures
 
-- `(input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }) => SupabaseOAuthProfileVerifier`
-  - input: `{ url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }`
+- `(input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }) => SupabaseOAuthProfileVerifier`
+  - input: `{ anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }`
   - returns: `SupabaseOAuthProfileVerifier`
 
 ## createSupabaseServerCallerAuthenticationPort
@@ -72,8 +72,8 @@ Source: `src/oauthProviderDefinitions.ts:137:1`
 
 ### Signatures
 
-- `(input: { provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }) => SecretStoreResult<Readonly<Record<string, string>>>`
-  - input: `{ provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }`
+- `(input: { payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }) => SecretStoreResult<Readonly<Record<string, string>>>`
+  - input: `{ payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }`
   - returns: `SecretStoreResult<Readonly<Record<string, string>>>`
 
 ## normalizeSupabaseAuthProfileVerificationConfig
@@ -96,15 +96,15 @@ Source: `src/oauthSetupRequirements.ts:21:1`
 
 ### Signatures
 
-- `(input: { readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan["environment"]; readonly targets: AuthOAuthSetupPlan["targets"]; }) => AuthOAuthSetupPlan | null`
-  - input: `{ readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan["environment"]; readonly targets: AuthOAuthSetupPlan["targets"]; }`
+- `(input: { readonly environment: AuthOAuthSetupPlan["environment"]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan["targets"]; readonly transport: AuthOAuthTransportId; }) => AuthOAuthSetupPlan | null`
+  - input: `{ readonly environment: AuthOAuthSetupPlan["environment"]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan["targets"]; readonly transport: AuthOAuthTransportId; }`
   - returns: `AuthOAuthSetupPlan | null`
 
 ## SUPABASE_AUTH_PROFILE_FIELDS
 
 Kind: `value`
 Module: `src/types.ts`
-Source: `src/types.ts:20:14`
+Source: `src/types.ts:21:14`
 
 ## SUPABASE_OAUTH_PROVIDER_DEFINITIONS
 
@@ -124,11 +124,17 @@ Kind: `value`
 Module: `src/oauthSetupRequirements.ts`
 Source: `src/oauthSetupRequirements.ts:16:14`
 
+## SupabaseAuthAdapter
+
+Kind: `unknown`
+Module: `src/createSupabaseAuthAdapter.ts`
+Source: `src/createSupabaseAuthAdapter.ts:26:1`
+
 ## SupabaseAuthConfig
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:71:1`
+Source: `src/types.ts:72:1`
 
 ### Members
 
@@ -140,6 +146,7 @@ Source: `src/types.ts:71:1`
 | oauthRandomBytes | property | `SupabaseAuthRandomBytes \| undefined` | no |  |
 | onOAuthLifecycleEvent | property | `SupabaseOAuthLifecycleObserver \| undefined` | no |  |
 | profileVerification | property | `SupabaseAuthProfileVerificationConfig \| undefined` | no |  |
+| protectedClientSession | property | `ProtectedClientSessionLifecycleDependencies \| undefined` | no |  |
 | storage | property | `SupabaseAuthStorage \| undefined` | no |  |
 | storageKey | property | `string \| undefined` | no |  |
 | url | property | `string` | yes |  |
@@ -148,19 +155,19 @@ Source: `src/types.ts:71:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:93:1`
+Source: `src/types.ts:96:1`
 
 ## SupabaseAuthProfileField
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:27:1`
+Source: `src/types.ts:28:1`
 
 ## SupabaseAuthProfileVerificationConfig
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:29:1`
+Source: `src/types.ts:30:1`
 
 ### Members
 
@@ -175,27 +182,27 @@ Source: `src/types.ts:29:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:12:1`
+Source: `src/types.ts:13:1`
 
 ## SupabaseAuthStorage
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:14:1`
+Source: `src/types.ts:15:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| getItem | method | `(key: string) => string \| Promise<string \| null> \| null` | yes |  |
-| removeItem | method | `(key: string) => void \| Promise<void>` | yes |  |
-| setItem | method | `(key: string, value: string) => void \| Promise<void>` | yes |  |
+| getItem | method | `(key: string) => null \| Promise<null \| string> \| string` | yes |  |
+| removeItem | method | `(key: string) => Promise<void> \| void` | yes |  |
+| setItem | method | `(key: string, value: string) => Promise<void> \| void` | yes |  |
 
 ## SupabaseOAuthLifecycleEvent
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:55:1`
+Source: `src/types.ts:56:1`
 
 ### Members
 
@@ -211,19 +218,19 @@ Source: `src/types.ts:55:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:67:1`
+Source: `src/types.ts:68:1`
 
 ## SupabaseOAuthLifecycleStatus
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:52:1`
+Source: `src/types.ts:53:1`
 
 ## SupabaseOAuthProfileVerificationInput
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:40:1`
+Source: `src/types.ts:41:1`
 
 ### Members
 
@@ -237,13 +244,13 @@ Source: `src/types.ts:40:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:46:1`
+Source: `src/types.ts:47:1`
 
 ## SupabaseOAuthProfileVerifier
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:48:1`
+Source: `src/types.ts:49:1`
 
 ## SupabaseOAuthProviderDefinition
 
@@ -306,7 +313,7 @@ Source: `src/oauthProviderDefinitions.ts:7:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:105:1`
+Source: `src/types.ts:108:1`
 
 ### Members
 
@@ -319,7 +326,7 @@ Source: `src/types.ts:105:1`
 
 Kind: `type`
 Module: `src/types.ts`
-Source: `src/types.ts:84:1`
+Source: `src/types.ts:87:1`
 
 ### Members
 
@@ -333,7 +340,7 @@ Source: `src/types.ts:84:1`
 
 Kind: `unknown`
 Module: `src/types.ts`
-Source: `src/types.ts:91:1`
+Source: `src/types.ts:94:1`
 
 ## validateSupabaseOAuthSecretPayload
 
@@ -356,6 +363,6 @@ Source: `src/profileVerification.ts:52:1`
 
 ### Signatures
 
-- `(input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }) => Promise<SupabaseOAuthProfileVerificationResult>`
-  - input: `{ url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }`
+- `(input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }) => Promise<SupabaseOAuthProfileVerificationResult>`
+  - input: `{ anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }`
   - returns: `Promise<SupabaseOAuthProfileVerificationResult>`

@@ -140,7 +140,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/authSessionContext.ts">
       src/authSessionContext.ts
-      <small>7 functions</small>
+      <small>12 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/authSessionOperations.ts">
@@ -151,6 +151,11 @@
     <button class="nav-button" type="button" data-target="src/createSupabaseAuthAdapter.ts">
       src/createSupabaseAuthAdapter.ts
       <small>6 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/createSupabaseProtectedClientSessionLifecycle.ts">
+      src/createSupabaseProtectedClientSessionLifecycle.ts
+      <small>21 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/createSupabaseServerCallerAuthenticationPort.ts">
@@ -252,9 +257,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>34</strong><span class="muted">public exports</span></div>
+        <div><strong>35</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>26</strong><span class="muted">modules</span></div>
+        <div><strong>27</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -322,11 +327,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/authSessionContext.ts</code>, <code>src/errors.ts</code></p>
     <p><strong>Exports:</strong> <code>createGetSessionOperation</code>, <code>createRefreshSessionOperation</code>, <code>createSignOutOperation</code></p>
-  </article><article class="item" data-search="src/createSupabaseAuthAdapter.ts src/authConfiguration.ts src/authPasswordOperations.ts src/authSessionContext.ts src/authSessionOperations.ts src/oauth.ts src/oauthErrors.ts src/profileVerification.ts src/types.ts createSupabaseAuthAdapter">
+  </article><article class="item" data-search="src/createSupabaseAuthAdapter.ts src/authConfiguration.ts src/authPasswordOperations.ts src/authSessionContext.ts src/authSessionOperations.ts src/createSupabaseProtectedClientSessionLifecycle.ts src/oauth.ts src/oauthErrors.ts src/profileVerification.ts src/types.ts createSupabaseAuthAdapter SupabaseAuthAdapter">
     <h3>src/createSupabaseAuthAdapter.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/authConfiguration.ts</code>, <code>src/authPasswordOperations.ts</code>, <code>src/authSessionContext.ts</code>, <code>src/authSessionOperations.ts</code>, <code>src/oauth.ts</code>, <code>src/oauthErrors.ts</code>, <code>src/profileVerification.ts</code>, <code>src/types.ts</code></p>
-    <p><strong>Exports:</strong> <code>createSupabaseAuthAdapter</code></p>
+    <p><strong>Dependencies:</strong> <code>src/authConfiguration.ts</code>, <code>src/authPasswordOperations.ts</code>, <code>src/authSessionContext.ts</code>, <code>src/authSessionOperations.ts</code>, <code>src/createSupabaseProtectedClientSessionLifecycle.ts</code>, <code>src/oauth.ts</code>, <code>src/oauthErrors.ts</code>, <code>src/profileVerification.ts</code>, <code>src/types.ts</code></p>
+    <p><strong>Exports:</strong> <code>createSupabaseAuthAdapter</code>, <code>SupabaseAuthAdapter</code></p>
+  </article><article class="item" data-search="src/createSupabaseProtectedClientSessionLifecycle.ts src/authSessionContext.ts src/errors.ts src/session.ts createSupabaseProtectedClientSessionLifecycle">
+    <h3>src/createSupabaseProtectedClientSessionLifecycle.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/authSessionContext.ts</code>, <code>src/errors.ts</code>, <code>src/session.ts</code></p>
+    <p><strong>Exports:</strong> <code>createSupabaseProtectedClientSessionLifecycle</code></p>
   </article><article class="item" data-search="src/createSupabaseServerCallerAuthenticationPort.ts src/types.ts createSupabaseServerCallerAuthenticationPort">
     <h3>src/createSupabaseServerCallerAuthenticationPort.ts</h3>
     <p class="muted">Referenced module</p>
@@ -337,11 +347,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types.ts</code></p>
     <p><strong>Exports:</strong> <code>createAuthError</code>, <code>mapNetworkError</code>, <code>mapSupabaseError</code>, <code>readResponseBody</code></p>
-  </article><article class="item" data-search="src/index.ts createSupabaseAuthAdapter createSupabaseOAuthProfileVerifier createSupabaseServerCallerAuthenticationPort getSupabaseOAuthProviderDefinition isSupabaseOAuthProviderId materializeSupabaseOAuthEnvironment normalizeSupabaseAuthProfileVerificationConfig resolveSupabaseOAuthSetupPlan SUPABASE_AUTH_PROFILE_FIELDS SUPABASE_OAUTH_PROVIDER_DEFINITIONS SUPABASE_OAUTH_PROVIDER_IDS SUPABASE_OAUTH_SETUP_CAPABILITIES SupabaseAuthConfig SupabaseAuthErrorCode SupabaseAuthProfileField SupabaseAuthProfileVerificationConfig SupabaseAuthRandomBytes SupabaseAuthStorage SupabaseOAuthLifecycleEvent SupabaseOAuthLifecycleObserver SupabaseOAuthLifecycleStatus SupabaseOAuthProfileVerificationInput SupabaseOAuthProfileVerificationResult SupabaseOAuthProfileVerifier SupabaseOAuthProviderDefinition SupabaseOAuthProviderId SupabaseOAuthRuntimeEnvironmentDefinition SupabaseOAuthSecretFieldDefinition SupabaseOAuthSecretPayload SupabaseProviderErrorCause SupabaseServerCallerAuthenticationConfig SupabaseServerCallerAuthenticationPort validateSupabaseOAuthSecretPayload verifySupabaseOAuthProfile">
+  </article><article class="item" data-search="src/index.ts createSupabaseAuthAdapter createSupabaseOAuthProfileVerifier createSupabaseServerCallerAuthenticationPort getSupabaseOAuthProviderDefinition isSupabaseOAuthProviderId materializeSupabaseOAuthEnvironment normalizeSupabaseAuthProfileVerificationConfig resolveSupabaseOAuthSetupPlan SUPABASE_AUTH_PROFILE_FIELDS SUPABASE_OAUTH_PROVIDER_DEFINITIONS SUPABASE_OAUTH_PROVIDER_IDS SUPABASE_OAUTH_SETUP_CAPABILITIES SupabaseAuthAdapter SupabaseAuthConfig SupabaseAuthErrorCode SupabaseAuthProfileField SupabaseAuthProfileVerificationConfig SupabaseAuthRandomBytes SupabaseAuthStorage SupabaseOAuthLifecycleEvent SupabaseOAuthLifecycleObserver SupabaseOAuthLifecycleStatus SupabaseOAuthProfileVerificationInput SupabaseOAuthProfileVerificationResult SupabaseOAuthProfileVerifier SupabaseOAuthProviderDefinition SupabaseOAuthProviderId SupabaseOAuthRuntimeEnvironmentDefinition SupabaseOAuthSecretFieldDefinition SupabaseOAuthSecretPayload SupabaseProviderErrorCause SupabaseServerCallerAuthenticationConfig SupabaseServerCallerAuthenticationPort validateSupabaseOAuthSecretPayload verifySupabaseOAuthProfile">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>createSupabaseAuthAdapter</code>, <code>createSupabaseOAuthProfileVerifier</code>, <code>createSupabaseServerCallerAuthenticationPort</code>, <code>getSupabaseOAuthProviderDefinition</code>, <code>isSupabaseOAuthProviderId</code>, <code>materializeSupabaseOAuthEnvironment</code>, <code>normalizeSupabaseAuthProfileVerificationConfig</code>, <code>resolveSupabaseOAuthSetupPlan</code>, <code>SUPABASE_AUTH_PROFILE_FIELDS</code>, <code>SUPABASE_OAUTH_PROVIDER_DEFINITIONS</code>, <code>SUPABASE_OAUTH_PROVIDER_IDS</code>, <code>SUPABASE_OAUTH_SETUP_CAPABILITIES</code>, <code>SupabaseAuthConfig</code>, <code>SupabaseAuthErrorCode</code>, <code>SupabaseAuthProfileField</code>, <code>SupabaseAuthProfileVerificationConfig</code>, <code>SupabaseAuthRandomBytes</code>, <code>SupabaseAuthStorage</code>, <code>SupabaseOAuthLifecycleEvent</code>, <code>SupabaseOAuthLifecycleObserver</code>, <code>SupabaseOAuthLifecycleStatus</code>, <code>SupabaseOAuthProfileVerificationInput</code>, <code>SupabaseOAuthProfileVerificationResult</code>, <code>SupabaseOAuthProfileVerifier</code>, <code>SupabaseOAuthProviderDefinition</code>, <code>SupabaseOAuthProviderId</code>, <code>SupabaseOAuthRuntimeEnvironmentDefinition</code>, <code>SupabaseOAuthSecretFieldDefinition</code>, <code>SupabaseOAuthSecretPayload</code>, <code>SupabaseProviderErrorCause</code>, <code>SupabaseServerCallerAuthenticationConfig</code>, <code>SupabaseServerCallerAuthenticationPort</code>, <code>validateSupabaseOAuthSecretPayload</code>, <code>verifySupabaseOAuthProfile</code></p>
+    <p><strong>Exports:</strong> <code>createSupabaseAuthAdapter</code>, <code>createSupabaseOAuthProfileVerifier</code>, <code>createSupabaseServerCallerAuthenticationPort</code>, <code>getSupabaseOAuthProviderDefinition</code>, <code>isSupabaseOAuthProviderId</code>, <code>materializeSupabaseOAuthEnvironment</code>, <code>normalizeSupabaseAuthProfileVerificationConfig</code>, <code>resolveSupabaseOAuthSetupPlan</code>, <code>SUPABASE_AUTH_PROFILE_FIELDS</code>, <code>SUPABASE_OAUTH_PROVIDER_DEFINITIONS</code>, <code>SUPABASE_OAUTH_PROVIDER_IDS</code>, <code>SUPABASE_OAUTH_SETUP_CAPABILITIES</code>, <code>SupabaseAuthAdapter</code>, <code>SupabaseAuthConfig</code>, <code>SupabaseAuthErrorCode</code>, <code>SupabaseAuthProfileField</code>, <code>SupabaseAuthProfileVerificationConfig</code>, <code>SupabaseAuthRandomBytes</code>, <code>SupabaseAuthStorage</code>, <code>SupabaseOAuthLifecycleEvent</code>, <code>SupabaseOAuthLifecycleObserver</code>, <code>SupabaseOAuthLifecycleStatus</code>, <code>SupabaseOAuthProfileVerificationInput</code>, <code>SupabaseOAuthProfileVerificationResult</code>, <code>SupabaseOAuthProfileVerifier</code>, <code>SupabaseOAuthProviderDefinition</code>, <code>SupabaseOAuthProviderId</code>, <code>SupabaseOAuthRuntimeEnvironmentDefinition</code>, <code>SupabaseOAuthSecretFieldDefinition</code>, <code>SupabaseOAuthSecretPayload</code>, <code>SupabaseProviderErrorCause</code>, <code>SupabaseServerCallerAuthenticationConfig</code>, <code>SupabaseServerCallerAuthenticationPort</code>, <code>validateSupabaseOAuthSecretPayload</code>, <code>verifySupabaseOAuthProfile</code></p>
   </article><article class="item" data-search="src/oauth.ts src/oauthComplete.ts src/oauthRuntime.ts src/oauthStart.ts src/oauthTypes.ts createSupabaseOAuthAdapter">
     <h3>src/oauth.ts</h3>
     <p class="muted">Referenced module</p>
@@ -439,17 +449,17 @@
       
             <section>
               <h3>src/createSupabaseAuthAdapter.ts</h3>
-              <article class="item" id="symbol-createsupabaseauthadapter" data-search="createSupabaseAuthAdapter  function src/createSupabaseAuthAdapter.ts Create a Supabase implementation of the provider-neutral authentication port. SupabaseAuthConfig (config: SupabaseAuthConfig) =&gt; AuthPort">
+              <article class="item" id="symbol-createsupabaseauthadapter" data-search="createSupabaseAuthAdapter  function src/createSupabaseAuthAdapter.ts Create a Supabase implementation of the provider-neutral authentication port. SupabaseAuthAdapter SupabaseAuthConfig (config: SupabaseAuthConfig) =&gt; SupabaseAuthAdapter">
     <h4>createSupabaseAuthAdapter</h4>
     
-    <p class="muted">function • <code>src/createSupabaseAuthAdapter.ts:26:1</code></p>
+    <p class="muted">function • <code>src/createSupabaseAuthAdapter.ts:31:1</code></p>
     <p>Create a Supabase implementation of the provider-neutral authentication port.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseAuthConfig</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseAuthAdapter</li><li class="chip">SupabaseAuthConfig</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(config: SupabaseAuthConfig) =&gt; AuthPort</pre>
+        <pre>(config: SupabaseAuthConfig) =&gt; SupabaseAuthAdapter</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -461,8 +471,18 @@
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>AuthPort</code></p>
+        <p><strong>Returns:</strong> <code>SupabaseAuthAdapter</code></p>
       </div>
+    
+  </article><article class="item" id="symbol-supabaseauthadapter" data-search="SupabaseAuthAdapter  unknown src/createSupabaseAuthAdapter.ts ">
+    <h4>SupabaseAuthAdapter</h4>
+    
+    <p class="muted">unknown • <code>src/createSupabaseAuthAdapter.ts:26:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
     
   </article>
             </section>
@@ -547,7 +567,7 @@
         <p><strong>Returns:</strong> <code>boolean</code></p>
       </div>
     
-  </article><article class="item" id="symbol-materializesupabaseoauthenvironment" data-search="materializeSupabaseOAuthEnvironment  function src/oauthProviderDefinitions.ts  (input: { provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }) =&gt; SecretStoreResult&lt;Readonly&lt;Record&lt;string, string&gt;&gt;&gt;">
+  </article><article class="item" id="symbol-materializesupabaseoauthenvironment" data-search="materializeSupabaseOAuthEnvironment  function src/oauthProviderDefinitions.ts  (input: { payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }) =&gt; SecretStoreResult&lt;Readonly&lt;Record&lt;string, string&gt;&gt;&gt;">
     <h4>materializeSupabaseOAuthEnvironment</h4>
     
     <p class="muted">function • <code>src/oauthProviderDefinitions.ts:137:1</code></p>
@@ -557,13 +577,13 @@
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: { provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }) =&gt; SecretStoreResult&lt;Readonly&lt;Record&lt;string, string&gt;&gt;&gt;</pre>
+        <pre>(input: { payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }) =&gt; SecretStoreResult&lt;Readonly&lt;Record&lt;string, string&gt;&gt;&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>input</code></td>
-                        <td><code>{ provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }</code></td>
+                        <td><code>{ payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -763,7 +783,7 @@
             </section>
             <section>
               <h3>src/oauthSetupRequirements.ts</h3>
-              <article class="item" id="symbol-resolvesupabaseoauthsetupplan" data-search="resolveSupabaseOAuthSetupPlan  function src/oauthSetupRequirements.ts  (input: { readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan[&quot;environment&quot;]; readonly targets: AuthOAuthSetupPlan[&quot;targets&quot;]; }) =&gt; AuthOAuthSetupPlan | null">
+              <article class="item" id="symbol-resolvesupabaseoauthsetupplan" data-search="resolveSupabaseOAuthSetupPlan  function src/oauthSetupRequirements.ts  (input: { readonly environment: AuthOAuthSetupPlan[&quot;environment&quot;]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan[&quot;targets&quot;]; readonly transport: AuthOAuthTransportId; }) =&gt; AuthOAuthSetupPlan | null">
     <h4>resolveSupabaseOAuthSetupPlan</h4>
     
     <p class="muted">function • <code>src/oauthSetupRequirements.ts:21:1</code></p>
@@ -773,13 +793,13 @@
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: { readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan[&quot;environment&quot;]; readonly targets: AuthOAuthSetupPlan[&quot;targets&quot;]; }) =&gt; AuthOAuthSetupPlan | null</pre>
+        <pre>(input: { readonly environment: AuthOAuthSetupPlan[&quot;environment&quot;]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan[&quot;targets&quot;]; readonly transport: AuthOAuthTransportId; }) =&gt; AuthOAuthSetupPlan | null</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>input</code></td>
-                        <td><code>{ readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan[&quot;environment&quot;]; readonly targets: AuthOAuthSetupPlan[&quot;targets&quot;]; }</code></td>
+                        <td><code>{ readonly environment: AuthOAuthSetupPlan[&quot;environment&quot;]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan[&quot;targets&quot;]; readonly transport: AuthOAuthTransportId; }</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -802,7 +822,7 @@
             </section>
             <section>
               <h3>src/profileVerification.ts</h3>
-              <article class="item" id="symbol-createsupabaseoauthprofileverifier" data-search="createSupabaseOAuthProfileVerifier  function src/profileVerification.ts  SupabaseAuthProfileVerificationConfig SupabaseOAuthProfileVerifier (input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }) =&gt; SupabaseOAuthProfileVerifier">
+              <article class="item" id="symbol-createsupabaseoauthprofileverifier" data-search="createSupabaseOAuthProfileVerifier  function src/profileVerification.ts  SupabaseAuthProfileVerificationConfig SupabaseOAuthProfileVerifier (input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }) =&gt; SupabaseOAuthProfileVerifier">
     <h4>createSupabaseOAuthProfileVerifier</h4>
     
     <p class="muted">function • <code>src/profileVerification.ts:33:1</code></p>
@@ -812,13 +832,13 @@
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseAuthProfileVerificationConfig</li><li class="chip">SupabaseOAuthProfileVerifier</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }) =&gt; SupabaseOAuthProfileVerifier</pre>
+        <pre>(input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }) =&gt; SupabaseOAuthProfileVerifier</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>input</code></td>
-                        <td><code>{ url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }</code></td>
+                        <td><code>{ anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -852,7 +872,7 @@
         <p><strong>Returns:</strong> <code>NormalizedSupabaseAuthProfileVerificationConfig</code></p>
       </div>
     
-  </article><article class="item" id="symbol-verifysupabaseoauthprofile" data-search="verifySupabaseOAuthProfile  function src/profileVerification.ts  SupabaseAuthProfileVerificationConfig SupabaseOAuthProfileVerificationResult (input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }) =&gt; Promise&lt;SupabaseOAuthProfileVerificationResult&gt;">
+  </article><article class="item" id="symbol-verifysupabaseoauthprofile" data-search="verifySupabaseOAuthProfile  function src/profileVerification.ts  SupabaseAuthProfileVerificationConfig SupabaseOAuthProfileVerificationResult (input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }) =&gt; Promise&lt;SupabaseOAuthProfileVerificationResult&gt;">
     <h4>verifySupabaseOAuthProfile</h4>
     
     <p class="muted">function • <code>src/profileVerification.ts:52:1</code></p>
@@ -862,13 +882,13 @@
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SupabaseAuthProfileVerificationConfig</li><li class="chip">SupabaseOAuthProfileVerificationResult</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }) =&gt; Promise&lt;SupabaseOAuthProfileVerificationResult&gt;</pre>
+        <pre>(input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }) =&gt; Promise&lt;SupabaseOAuthProfileVerificationResult&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>input</code></td>
-                        <td><code>{ url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }</code></td>
+                        <td><code>{ anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -884,7 +904,7 @@
               <article class="item" id="symbol-supabase-auth-profile-fields" data-search="SUPABASE_AUTH_PROFILE_FIELDS  value src/types.ts ">
     <h4>SUPABASE_AUTH_PROFILE_FIELDS</h4>
     
-    <p class="muted">value • <code>src/types.ts:20:14</code></p>
+    <p class="muted">value • <code>src/types.ts:21:14</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -894,7 +914,7 @@
   </article><article class="item" id="symbol-supabaseauthconfig" data-search="SupabaseAuthConfig  type src/types.ts  SupabaseAuthProfileVerificationConfig SupabaseAuthRandomBytes SupabaseAuthStorage SupabaseOAuthLifecycleObserver">
     <h4>SupabaseAuthConfig</h4>
     
-    <p class="muted">type • <code>src/types.ts:71:1</code></p>
+    <p class="muted">type • <code>src/types.ts:72:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -940,6 +960,12 @@
             <td>no</td>
             <td></td>
           </tr><tr>
+            <td><code>protectedClientSession</code></td>
+            <td>property</td>
+            <td><code>ProtectedClientSessionLifecycleDependencies | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>storage</code></td>
             <td>property</td>
             <td><code>SupabaseAuthStorage | undefined</code></td>
@@ -963,7 +989,7 @@
   </article><article class="item" id="symbol-supabaseautherrorcode" data-search="SupabaseAuthErrorCode  unknown src/types.ts ">
     <h4>SupabaseAuthErrorCode</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:93:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:96:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -973,7 +999,7 @@
   </article><article class="item" id="symbol-supabaseauthprofilefield" data-search="SupabaseAuthProfileField  unknown src/types.ts ">
     <h4>SupabaseAuthProfileField</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:27:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:28:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -983,7 +1009,7 @@
   </article><article class="item" id="symbol-supabaseauthprofileverificationconfig" data-search="SupabaseAuthProfileVerificationConfig  type src/types.ts ">
     <h4>SupabaseAuthProfileVerificationConfig</h4>
     
-    <p class="muted">type • <code>src/types.ts:29:1</code></p>
+    <p class="muted">type • <code>src/types.ts:30:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1022,7 +1048,7 @@
   </article><article class="item" id="symbol-supabaseauthrandombytes" data-search="SupabaseAuthRandomBytes  unknown src/types.ts ">
     <h4>SupabaseAuthRandomBytes</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:12:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:13:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1032,7 +1058,7 @@
   </article><article class="item" id="symbol-supabaseauthstorage" data-search="SupabaseAuthStorage  type src/types.ts ">
     <h4>SupabaseAuthStorage</h4>
     
-    <p class="muted">type • <code>src/types.ts:14:1</code></p>
+    <p class="muted">type • <code>src/types.ts:15:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1044,19 +1070,19 @@
       <tr>
             <td><code>getItem</code></td>
             <td>method</td>
-            <td><code>(key: string) =&gt; string | Promise&lt;string | null&gt; | null</code></td>
+            <td><code>(key: string) =&gt; null | Promise&lt;null | string&gt; | string</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
             <td><code>removeItem</code></td>
             <td>method</td>
-            <td><code>(key: string) =&gt; void | Promise&lt;void&gt;</code></td>
+            <td><code>(key: string) =&gt; Promise&lt;void&gt; | void</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
             <td><code>setItem</code></td>
             <td>method</td>
-            <td><code>(key: string, value: string) =&gt; void | Promise&lt;void&gt;</code></td>
+            <td><code>(key: string, value: string) =&gt; Promise&lt;void&gt; | void</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -1065,7 +1091,7 @@
   </article><article class="item" id="symbol-supabaseoauthlifecycleevent" data-search="SupabaseOAuthLifecycleEvent  type src/types.ts  SupabaseOAuthLifecycleStatus">
     <h4>SupabaseOAuthLifecycleEvent</h4>
     
-    <p class="muted">type • <code>src/types.ts:55:1</code></p>
+    <p class="muted">type • <code>src/types.ts:56:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1110,7 +1136,7 @@
   </article><article class="item" id="symbol-supabaseoauthlifecycleobserver" data-search="SupabaseOAuthLifecycleObserver  unknown src/types.ts ">
     <h4>SupabaseOAuthLifecycleObserver</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:67:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:68:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1120,7 +1146,7 @@
   </article><article class="item" id="symbol-supabaseoauthlifecyclestatus" data-search="SupabaseOAuthLifecycleStatus  unknown src/types.ts ">
     <h4>SupabaseOAuthLifecycleStatus</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:52:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:53:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1130,7 +1156,7 @@
   </article><article class="item" id="symbol-supabaseoauthprofileverificationinput" data-search="SupabaseOAuthProfileVerificationInput  type src/types.ts ">
     <h4>SupabaseOAuthProfileVerificationInput</h4>
     
-    <p class="muted">type • <code>src/types.ts:40:1</code></p>
+    <p class="muted">type • <code>src/types.ts:41:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1163,7 +1189,7 @@
   </article><article class="item" id="symbol-supabaseoauthprofileverificationresult" data-search="SupabaseOAuthProfileVerificationResult  unknown src/types.ts ">
     <h4>SupabaseOAuthProfileVerificationResult</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:46:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:47:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1173,7 +1199,7 @@
   </article><article class="item" id="symbol-supabaseoauthprofileverifier" data-search="SupabaseOAuthProfileVerifier  unknown src/types.ts ">
     <h4>SupabaseOAuthProfileVerifier</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:48:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:49:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1183,7 +1209,7 @@
   </article><article class="item" id="symbol-supabaseprovidererrorcause" data-search="SupabaseProviderErrorCause  type src/types.ts ">
     <h4>SupabaseProviderErrorCause</h4>
     
-    <p class="muted">type • <code>src/types.ts:105:1</code></p>
+    <p class="muted">type • <code>src/types.ts:108:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1210,7 +1236,7 @@
   </article><article class="item" id="symbol-supabaseservercallerauthenticationconfig" data-search="SupabaseServerCallerAuthenticationConfig  type src/types.ts ">
     <h4>SupabaseServerCallerAuthenticationConfig</h4>
     
-    <p class="muted">type • <code>src/types.ts:84:1</code></p>
+    <p class="muted">type • <code>src/types.ts:87:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1243,7 +1269,7 @@
   </article><article class="item" id="symbol-supabaseservercallerauthenticationport" data-search="SupabaseServerCallerAuthenticationPort  unknown src/types.ts ">
     <h4>SupabaseServerCallerAuthenticationPort</h4>
     
-    <p class="muted">unknown • <code>src/types.ts:91:1</code></p>
+    <p class="muted">unknown • <code>src/types.ts:94:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1291,10 +1317,16 @@
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authPasswordOperations_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authSessionContext_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authSessionOperations_ts
+  module_src_createSupabaseAuthAdapter_ts --&gt; module_src_createSupabaseProtectedClientSessionLifecycle_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_oauth_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_oauthErrors_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_profileVerification_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_types_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts[&quot;src/createSupabaseProtectedClientSessionLifecycle.ts&quot;]
+  package__ankhorage_auth_supabase -.-&gt; module_src_createSupabaseProtectedClientSessionLifecycle_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_authSessionContext_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_errors_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_session_ts
   module_src_createSupabaseServerCallerAuthenticationPort_ts[&quot;src/createSupabaseServerCallerAuthenticationPort.ts&quot;]
   package__ankhorage_auth_supabase -.-&gt; module_src_createSupabaseServerCallerAuthenticationPort_ts
   module_src_createSupabaseServerCallerAuthenticationPort_ts --&gt; module_src_types_ts
@@ -1422,10 +1454,16 @@
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authPasswordOperations_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authSessionContext_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authSessionOperations_ts
+  module_src_createSupabaseAuthAdapter_ts --&gt; module_src_createSupabaseProtectedClientSessionLifecycle_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_oauth_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_oauthErrors_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_profileVerification_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_types_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts[&quot;src/createSupabaseProtectedClientSessionLifecycle.ts&quot;]
+  package__ankhorage_auth_supabase -.-&gt; module_src_createSupabaseProtectedClientSessionLifecycle_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_authSessionContext_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_errors_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_session_ts
   module_src_createSupabaseServerCallerAuthenticationPort_ts[&quot;src/createSupabaseServerCallerAuthenticationPort.ts&quot;]
   package__ankhorage_auth_supabase -.-&gt; module_src_createSupabaseServerCallerAuthenticationPort_ts
   module_src_createSupabaseServerCallerAuthenticationPort_ts --&gt; module_src_types_ts
@@ -1532,6 +1570,7 @@
   module_src_authSessionContext_ts[&quot;src/authSessionContext.ts&quot;]
   module_src_authSessionOperations_ts[&quot;src/authSessionOperations.ts&quot;]
   module_src_createSupabaseAuthAdapter_ts[&quot;src/createSupabaseAuthAdapter.ts&quot;]
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts[&quot;src/createSupabaseProtectedClientSessionLifecycle.ts&quot;]
   module_src_createSupabaseServerCallerAuthenticationPort_ts[&quot;src/createSupabaseServerCallerAuthenticationPort.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1568,10 +1607,14 @@
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authPasswordOperations_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authSessionContext_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authSessionOperations_ts
+  module_src_createSupabaseAuthAdapter_ts --&gt; module_src_createSupabaseProtectedClientSessionLifecycle_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_oauth_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_oauthErrors_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_profileVerification_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_types_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_authSessionContext_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_errors_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_session_ts
   module_src_createSupabaseServerCallerAuthenticationPort_ts --&gt; module_src_types_ts
   module_src_errors_ts --&gt; module_src_types_ts
   module_src_oauth_ts --&gt; module_src_oauthComplete_ts
@@ -1635,6 +1678,7 @@
   module_src_authSessionContext_ts[&quot;src/authSessionContext.ts&quot;]
   module_src_authSessionOperations_ts[&quot;src/authSessionOperations.ts&quot;]
   module_src_createSupabaseAuthAdapter_ts[&quot;src/createSupabaseAuthAdapter.ts&quot;]
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts[&quot;src/createSupabaseProtectedClientSessionLifecycle.ts&quot;]
   module_src_createSupabaseServerCallerAuthenticationPort_ts[&quot;src/createSupabaseServerCallerAuthenticationPort.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1671,10 +1715,14 @@
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authPasswordOperations_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authSessionContext_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_authSessionOperations_ts
+  module_src_createSupabaseAuthAdapter_ts --&gt; module_src_createSupabaseProtectedClientSessionLifecycle_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_oauth_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_oauthErrors_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_profileVerification_ts
   module_src_createSupabaseAuthAdapter_ts --&gt; module_src_types_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_authSessionContext_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_errors_ts
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts --&gt; module_src_session_ts
   module_src_createSupabaseServerCallerAuthenticationPort_ts --&gt; module_src_types_ts
   module_src_errors_ts --&gt; module_src_types_ts
   module_src_oauth_ts --&gt; module_src_oauthComplete_ts
@@ -1740,6 +1788,7 @@
   module_src_authSessionContext_ts[&quot;src/authSessionContext.ts&quot;]
   module_src_authSessionOperations_ts[&quot;src/authSessionOperations.ts&quot;]
   module_src_createSupabaseAuthAdapter_ts[&quot;src/createSupabaseAuthAdapter.ts&quot;]
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts[&quot;src/createSupabaseProtectedClientSessionLifecycle.ts&quot;]
   module_src_createSupabaseServerCallerAuthenticationPort_ts[&quot;src/createSupabaseServerCallerAuthenticationPort.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1763,6 +1812,7 @@
   module_src_types_ts[&quot;src/types.ts&quot;]
   export_createSupabaseAuthAdapter[&quot;createSupabaseAuthAdapter&quot;]
   module_src_createSupabaseAuthAdapter_ts --&gt; export_createSupabaseAuthAdapter
+  export_createSupabaseAuthAdapter -.-&gt; export_SupabaseAuthAdapter
   export_createSupabaseAuthAdapter -.-&gt; export_SupabaseAuthConfig
   export_createSupabaseOAuthProfileVerifier[&quot;createSupabaseOAuthProfileVerifier&quot;]
   module_src_profileVerification_ts --&gt; export_createSupabaseOAuthProfileVerifier
@@ -1791,6 +1841,8 @@
   module_src_oauthProviderDefinitions_ts --&gt; export_SUPABASE_OAUTH_PROVIDER_IDS
   export_SUPABASE_OAUTH_SETUP_CAPABILITIES[&quot;SUPABASE_OAUTH_SETUP_CAPABILITIES&quot;]
   module_src_oauthSetupRequirements_ts --&gt; export_SUPABASE_OAUTH_SETUP_CAPABILITIES
+  export_SupabaseAuthAdapter[&quot;SupabaseAuthAdapter&quot;]
+  module_src_createSupabaseAuthAdapter_ts --&gt; export_SupabaseAuthAdapter
   export_SupabaseAuthConfig[&quot;SupabaseAuthConfig&quot;]
   module_src_types_ts --&gt; export_SupabaseAuthConfig
   export_SupabaseAuthConfig -.-&gt; export_SupabaseAuthProfileVerificationConfig
@@ -1854,6 +1906,7 @@
   module_src_authSessionContext_ts[&quot;src/authSessionContext.ts&quot;]
   module_src_authSessionOperations_ts[&quot;src/authSessionOperations.ts&quot;]
   module_src_createSupabaseAuthAdapter_ts[&quot;src/createSupabaseAuthAdapter.ts&quot;]
+  module_src_createSupabaseProtectedClientSessionLifecycle_ts[&quot;src/createSupabaseProtectedClientSessionLifecycle.ts&quot;]
   module_src_createSupabaseServerCallerAuthenticationPort_ts[&quot;src/createSupabaseServerCallerAuthenticationPort.ts&quot;]
   module_src_errors_ts[&quot;src/errors.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -1877,6 +1930,7 @@
   module_src_types_ts[&quot;src/types.ts&quot;]
   export_createSupabaseAuthAdapter[&quot;createSupabaseAuthAdapter&quot;]
   module_src_createSupabaseAuthAdapter_ts --&gt; export_createSupabaseAuthAdapter
+  export_createSupabaseAuthAdapter -.-&gt; export_SupabaseAuthAdapter
   export_createSupabaseAuthAdapter -.-&gt; export_SupabaseAuthConfig
   export_createSupabaseOAuthProfileVerifier[&quot;createSupabaseOAuthProfileVerifier&quot;]
   module_src_profileVerification_ts --&gt; export_createSupabaseOAuthProfileVerifier
@@ -1905,6 +1959,8 @@
   module_src_oauthProviderDefinitions_ts --&gt; export_SUPABASE_OAUTH_PROVIDER_IDS
   export_SUPABASE_OAUTH_SETUP_CAPABILITIES[&quot;SUPABASE_OAUTH_SETUP_CAPABILITIES&quot;]
   module_src_oauthSetupRequirements_ts --&gt; export_SUPABASE_OAUTH_SETUP_CAPABILITIES
+  export_SupabaseAuthAdapter[&quot;SupabaseAuthAdapter&quot;]
+  module_src_createSupabaseAuthAdapter_ts --&gt; export_SupabaseAuthAdapter
   export_SupabaseAuthConfig[&quot;SupabaseAuthConfig&quot;]
   module_src_types_ts --&gt; export_SupabaseAuthConfig
   export_SupabaseAuthConfig -.-&gt; export_SupabaseAuthProfileVerificationConfig
@@ -2152,27 +2208,27 @@
       <h2>src/authConfiguration.ts</h2>
       <article class="item" data-search="validateSupabaseAuthConfig src/authConfiguration.ts ">
     <h3>validateSupabaseAuthConfig</h3>
-    <p class="muted"><code>src/authConfiguration.ts:31:1</code></p>
+    <p class="muted"><code>src/authConfiguration.ts:32:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeUrl src/authConfiguration.ts ">
     <h3>normalizeUrl</h3>
-    <p class="muted"><code>src/authConfiguration.ts:57:1</code></p>
+    <p class="muted"><code>src/authConfiguration.ts:59:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeOAuthProviders src/authConfiguration.ts ">
     <h3>normalizeOAuthProviders</h3>
-    <p class="muted"><code>src/authConfiguration.ts:68:1</code></p>
+    <p class="muted"><code>src/authConfiguration.ts:70:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="validateOAuthConfiguration src/authConfiguration.ts ">
     <h3>validateOAuthConfiguration</h3>
-    <p class="muted"><code>src/authConfiguration.ts:80:1</code></p>
+    <p class="muted"><code>src/authConfiguration.ts:82:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="requireFetch src/authConfiguration.ts ">
     <h3>requireFetch</h3>
-    <p class="muted"><code>src/authConfiguration.ts:92:1</code></p>
+    <p class="muted"><code>src/authConfiguration.ts:94:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createDefaultFetch src/authConfiguration.ts ">
     <h3>createDefaultFetch</h3>
-    <p class="muted"><code>src/authConfiguration.ts:99:1</code></p>
+    <p class="muted"><code>src/authConfiguration.ts:101:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -2234,31 +2290,51 @@
       <h2>src/authSessionContext.ts</h2>
       <article class="item" data-search="createAuthOperationContext src/authSessionContext.ts ">
     <h3>createAuthOperationContext</h3>
-    <p class="muted"><code>src/authSessionContext.ts:24:1</code></p>
+    <p class="muted"><code>src/authSessionContext.ts:34:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createSessionPersistence src/authSessionContext.ts Keep paired session state in memory and select ordinary or protected persistence explicitly.">
+    <h3>createSessionPersistence</h3>
+    <p class="muted"><code>src/authSessionContext.ts:55:1</code></p>
+    <p>Keep paired session state in memory and select ordinary or protected persistence explicitly.</p>
+</article><article class="item" data-search="captureSessionCommit src/authSessionContext.ts ">
+    <h3>captureSessionCommit</h3>
+    <p class="muted"><code>src/authSessionContext.ts:60:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isCurrent src/authSessionContext.ts ">
+    <h3>isCurrent</h3>
+    <p class="muted"><code>src/authSessionContext.ts:61:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="invalidateSessionCommit src/authSessionContext.ts ">
+    <h3>invalidateSessionCommit</h3>
+    <p class="muted"><code>src/authSessionContext.ts:62:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="replaceSession src/authSessionContext.ts ">
+    <h3>replaceSession</h3>
+    <p class="muted"><code>src/authSessionContext.ts:65:9</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="persistSession src/authSessionContext.ts ">
     <h3>persistSession</h3>
-    <p class="muted"><code>src/authSessionContext.ts:29:9</code></p>
+    <p class="muted"><code>src/authSessionContext.ts:69:9</code></p>
     <p class="empty">No description available.</p>
-</article><article class="item" data-search="readStoredSession src/authSessionContext.ts ">
-    <h3>readStoredSession</h3>
-    <p class="muted"><code>src/authSessionContext.ts:38:9</code></p>
-    <p class="empty">No description available.</p>
+</article><article class="item" data-search="persistOrdinarySession src/authSessionContext.ts Persist ordinary sessions only when protected-session mode is not configured.">
+    <h3>persistOrdinarySession</h3>
+    <p class="muted"><code>src/authSessionContext.ts:107:1</code></p>
+    <p>Persist ordinary sessions only when protected-session mode is not configured.</p>
 </article><article class="item" data-search="createAuthRequest src/authSessionContext.ts ">
     <h3>createAuthRequest</h3>
-    <p class="muted"><code>src/authSessionContext.ts:58:1</code></p>
+    <p class="muted"><code>src/authSessionContext.ts:116:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createSafeSessionPersistence src/authSessionContext.ts ">
     <h3>createSafeSessionPersistence</h3>
-    <p class="muted"><code>src/authSessionContext.ts:70:1</code></p>
+    <p class="muted"><code>src/authSessionContext.ts:128:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createSessionResponseHandler src/authSessionContext.ts ">
     <h3>createSessionResponseHandler</h3>
-    <p class="muted"><code>src/authSessionContext.ts:88:1</code></p>
+    <p class="muted"><code>src/authSessionContext.ts:149:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createHeaders src/authSessionContext.ts ">
     <h3>createHeaders</h3>
-    <p class="muted"><code>src/authSessionContext.ts:115:1</code></p>
+    <p class="muted"><code>src/authSessionContext.ts:176:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -2271,19 +2347,19 @@
     <p>Create the Supabase sign-out implementation for the neutral authentication port.</p>
 </article><article class="item" data-search="createGetSessionOperation src/authSessionOperations.ts ">
     <h3>createGetSessionOperation</h3>
-    <p class="muted"><code>src/authSessionOperations.ts:17:1</code></p>
+    <p class="muted"><code>src/authSessionOperations.ts:18:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createRefreshSessionOperation src/authSessionOperations.ts ">
     <h3>createRefreshSessionOperation</h3>
-    <p class="muted"><code>src/authSessionOperations.ts:33:1</code></p>
+    <p class="muted"><code>src/authSessionOperations.ts:34:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="signOutProvider src/authSessionOperations.ts ">
     <h3>signOutProvider</h3>
-    <p class="muted"><code>src/authSessionOperations.ts:56:1</code></p>
+    <p class="muted"><code>src/authSessionOperations.ts:64:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readRefreshSession src/authSessionOperations.ts ">
     <h3>readRefreshSession</h3>
-    <p class="muted"><code>src/authSessionOperations.ts:81:1</code></p>
+    <p class="muted"><code>src/authSessionOperations.ts:89:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -2292,28 +2368,117 @@
       <h2>src/createSupabaseAuthAdapter.ts</h2>
       <article class="item" data-search="createSupabaseAuthAdapter src/createSupabaseAuthAdapter.ts Create a Supabase implementation of the provider-neutral authentication port.">
     <h3>createSupabaseAuthAdapter</h3>
-    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:26:1</code></p>
+    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:31:1</code></p>
     <p>Create a Supabase implementation of the provider-neutral authentication port.</p>
 </article><article class="item" data-search="createOAuthOperations src/createSupabaseAuthAdapter.ts Create OAuth port operations from the configured Supabase provider set.">
     <h3>createOAuthOperations</h3>
-    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:44:1</code></p>
+    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:58:1</code></p>
     <p>Create OAuth port operations from the configured Supabase provider set.</p>
 </article><article class="item" data-search="createDisabledOAuthOperations src/createSupabaseAuthAdapter.ts Return explicit unsupported OAuth results when no OAuth provider was configured.">
     <h3>createDisabledOAuthOperations</h3>
-    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:65:1</code></p>
+    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:79:1</code></p>
     <p>Return explicit unsupported OAuth results when no OAuth provider was configured.</p>
 </article><article class="item" data-search="createOAuthSessionPersistence src/createSupabaseAuthAdapter.ts ">
     <h3>createOAuthSessionPersistence</h3>
-    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:92:1</code></p>
+    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:106:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createProfileVerifier src/createSupabaseAuthAdapter.ts ">
     <h3>createProfileVerifier</h3>
-    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:99:1</code></p>
+    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:113:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="requireOAuthStorage src/createSupabaseAuthAdapter.ts ">
     <h3>requireOAuthStorage</h3>
-    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:111:1</code></p>
+    <p class="muted"><code>src/createSupabaseAuthAdapter.ts:125:1</code></p>
     <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-createsupabaseprotectedclientsessionlifecycle-ts" class="view" data-view="src/createSupabaseProtectedClientSessionLifecycle.ts" hidden>
+    <section class="panel">
+      <h2>src/createSupabaseProtectedClientSessionLifecycle.ts</h2>
+      <article class="item" data-search="createSupabaseProtectedClientSessionLifecycle src/createSupabaseProtectedClientSessionLifecycle.ts Create the protected Supabase client-session lifecycle over the paired private session context.">
+    <h3>createSupabaseProtectedClientSessionLifecycle</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:20:1</code></p>
+    <p>Create the protected Supabase client-session lifecycle over the paired private session context.</p>
+</article><article class="item" data-search="createProtectedSessionState src/createSupabaseProtectedClientSessionLifecycle.ts Coordinate the protected credential&#39;s enabled state with paired session persistence.">
+    <h3>createProtectedSessionState</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:38:1</code></p>
+    <p>Coordinate the protected credential&#39;s enabled state with paired session persistence.</p>
+</article><article class="item" data-search="start src/createSupabaseProtectedClientSessionLifecycle.ts ">
+    <h3>start</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:45:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="invalidate src/createSupabaseProtectedClientSessionLifecycle.ts ">
+    <h3>invalidate</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:50:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createOptInOperation src/createSupabaseProtectedClientSessionLifecycle.ts Create an opt-in operation that only persists the current matching authenticated account.">
+    <h3>createOptInOperation</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:85:1</code></p>
+    <p>Create an opt-in operation that only persists the current matching authenticated account.</p>
+</article><article class="item" data-search="createRestoreOperation src/createSupabaseProtectedClientSessionLifecycle.ts Create a foreground-only restore operation over the host-owned protected store.">
+    <h3>createRestoreOperation</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:110:1</code></p>
+    <p>Create a foreground-only restore operation over the host-owned protected store.</p>
+</article><article class="item" data-search="clearProtectedClientSession src/createSupabaseProtectedClientSessionLifecycle.ts Clear a protected credential and always drop the paired in-memory session.">
+    <h3>clearProtectedClientSession</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:131:1</code></p>
+    <p>Clear a protected credential and always drop the paired in-memory session.</p>
+</article><article class="item" data-search="readCurrentSession src/createSupabaseProtectedClientSessionLifecycle.ts Read the existing paired session without exposing ordinary storage in protected mode.">
+    <h3>readCurrentSession</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:147:1</code></p>
+    <p>Read the existing paired session without exposing ordinary storage in protected mode.</p>
+</article><article class="item" data-search="restoreSupabaseSession src/createSupabaseProtectedClientSessionLifecycle.ts Restore a protected refresh credential through Supabase and rotate it before attaching a session.">
+    <h3>restoreSupabaseSession</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:156:1</code></p>
+    <p>Restore a protected refresh credential through Supabase and rotate it before attaching a session.</p>
+</article><article class="item" data-search="completeProtectedWrite src/createSupabaseProtectedClientSessionLifecycle.ts Preserve suspended credentials and remove only a late write left by the current clear transition.">
+    <h3>completeProtectedWrite</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:193:1</code></p>
+    <p>Preserve suspended credentials and remove only a late write left by the current clear transition.</p>
+</article><article class="item" data-search="clearMismatchedProtectedCredential src/createSupabaseProtectedClientSessionLifecycle.ts Remove a credential that targets a different account before it can be reused.">
+    <h3>clearMismatchedProtectedCredential</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:204:1</code></p>
+    <p>Remove a credential that targets a different account before it can be reused.</p>
+</article><article class="item" data-search="readProtectedCredential src/createSupabaseProtectedClientSessionLifecycle.ts Convert a protected store read into a credential-free lifecycle result.">
+    <h3>readProtectedCredential</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:220:1</code></p>
+    <p>Convert a protected store read into a credential-free lifecycle result.</p>
+</article><article class="item" data-search="writeProtectedCredential src/createSupabaseProtectedClientSessionLifecycle.ts Persist only a resumable refresh credential in the host-owned protected store.">
+    <h3>writeProtectedCredential</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:245:1</code></p>
+    <p>Persist only a resumable refresh credential in the host-owned protected store.</p>
+</article><article class="item" data-search="removeProtectedCredential src/createSupabaseProtectedClientSessionLifecycle.ts Delete a protected credential without depending on currently available biometric access.">
+    <h3>removeProtectedCredential</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:260:1</code></p>
+    <p>Delete a protected credential without depending on currently available biometric access.</p>
+</article><article class="item" data-search="parseProtectedCredential src/createSupabaseProtectedClientSessionLifecycle.ts Parse the private protected-store payload without accepting arbitrary serialized credentials.">
+    <h3>parseProtectedCredential</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:268:1</code></p>
+    <p>Parse the private protected-store payload without accepting arbitrary serialized credentials.</p>
+</article><article class="item" data-search="protectedAccount src/createSupabaseProtectedClientSessionLifecycle.ts Project only the public account fields permitted by the lifecycle contract.">
+    <h3>protectedAccount</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:283:1</code></p>
+    <p>Project only the public account fields permitted by the lifecycle contract.</p>
+</article><article class="item" data-search="hasRequiredProtection src/createSupabaseProtectedClientSessionLifecycle.ts Recognize the only protection level that permits protected session persistence.">
+    <h3>hasRequiredProtection</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:296:1</code></p>
+    <p>Recognize the only protection level that permits protected session persistence.</p>
+</article><article class="item" data-search="failedResult src/createSupabaseProtectedClientSessionLifecycle.ts Return a normalized operation failure without a provider cause or credential.">
+    <h3>failedResult</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:301:1</code></p>
+    <p>Return a normalized operation failure without a provider cause or credential.</p>
+</article><article class="item" data-search="cancelledResult src/createSupabaseProtectedClientSessionLifecycle.ts Report a lifecycle operation invalidated by suspend, clear, logout, or account switching.">
+    <h3>cancelledResult</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:306:1</code></p>
+    <p>Report a lifecycle operation invalidated by suspend, clear, logout, or account switching.</p>
+</article><article class="item" data-search="providerFailure src/createSupabaseProtectedClientSessionLifecycle.ts Map provider rejections while keeping all provider detail private.">
+    <h3>providerFailure</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:311:1</code></p>
+    <p>Map provider rejections while keeping all provider detail private.</p>
+</article><article class="item" data-search="isRecord src/createSupabaseProtectedClientSessionLifecycle.ts Identify untrusted parsed protected-store values.">
+    <h3>isRecord</h3>
+    <p class="muted"><code>src/createSupabaseProtectedClientSessionLifecycle.ts:318:1</code></p>
+    <p>Identify untrusted parsed protected-store values.</p>
 </article>
     </section>
   </section><section id="view-src-createsupabaseservercallerauthenticationport-ts" class="view" data-view="src/createSupabaseServerCallerAuthenticationPort.ts" hidden>
@@ -2642,31 +2807,31 @@
       <h2>src/oauthStart.ts</h2>
       <article class="item" data-search="startSupabaseOAuthAuthorization src/oauthStart.ts ">
     <h3>startSupabaseOAuthAuthorization</h3>
-    <p class="muted"><code>src/oauthStart.ts:28:1</code></p>
+    <p class="muted"><code>src/oauthStart.ts:29:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="prepareStartInput src/oauthStart.ts ">
     <h3>prepareStartInput</h3>
-    <p class="muted"><code>src/oauthStart.ts:39:1</code></p>
+    <p class="muted"><code>src/oauthStart.ts:40:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="clearPreviousAttempt src/oauthStart.ts ">
     <h3>clearPreviousAttempt</h3>
-    <p class="muted"><code>src/oauthStart.ts:58:1</code></p>
+    <p class="muted"><code>src/oauthStart.ts:59:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createAuthorizationAttempt src/oauthStart.ts ">
     <h3>createAuthorizationAttempt</h3>
-    <p class="muted"><code>src/oauthStart.ts:90:1</code></p>
+    <p class="muted"><code>src/oauthStart.ts:91:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createAttempt src/oauthStart.ts ">
     <h3>createAttempt</h3>
-    <p class="muted"><code>src/oauthStart.ts:118:1</code></p>
+    <p class="muted"><code>src/oauthStart.ts:119:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createStartResult src/oauthStart.ts ">
     <h3>createStartResult</h3>
-    <p class="muted"><code>src/oauthStart.ts:134:1</code></p>
+    <p class="muted"><code>src/oauthStart.ts:135:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="clearAttempt src/oauthStart.ts ">
     <h3>clearAttempt</h3>
-    <p class="muted"><code>src/oauthStart.ts:161:1</code></p>
+    <p class="muted"><code>src/oauthStart.ts:162:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -2675,55 +2840,55 @@
       <h2>src/oauthStartSupport.ts</h2>
       <article class="item" data-search="resolveEnabledProvider src/oauthStartSupport.ts Resolves an OAuth provider against the adapter&#39;s enabled provider set.">
     <h3>resolveEnabledProvider</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:25:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:26:1</code></p>
     <p>Resolves an OAuth provider against the adapter&#39;s enabled provider set.</p>
 </article><article class="item" data-search="normalizeRedirectUri src/oauthStartSupport.ts Normalizes and validates a canonical OAuth callback URI.">
     <h3>normalizeRedirectUri</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:45:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:46:1</code></p>
     <p>Normalizes and validates a canonical OAuth callback URI.</p>
 </article><article class="item" data-search="normalizeQueryParams src/oauthStartSupport.ts Normalizes provider query parameters while rejecting reserved OAuth fields.">
     <h3>normalizeQueryParams</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:66:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:67:1</code></p>
     <p>Normalizes provider query parameters while rejecting reserved OAuth fields.</p>
 </article><article class="item" data-search="normalizeScopes src/oauthStartSupport.ts Returns unique non-empty OAuth scopes in request order.">
     <h3>normalizeScopes</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:89:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:90:1</code></p>
     <p>Returns unique non-empty OAuth scopes in request order.</p>
 </article><article class="item" data-search="createPkcePair src/oauthStartSupport.ts Creates a PKCE verifier and its S256 challenge from an injected secure byte source.">
     <h3>createPkcePair</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:98:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:99:1</code></p>
     <p>Creates a PKCE verifier and its S256 challenge from an injected secure byte source.</p>
 </article><article class="item" data-search="createAuthorizationUrl src/oauthStartSupport.ts Creates the public Supabase PKCE authorization URL.">
     <h3>createAuthorizationUrl</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:111:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:112:1</code></p>
     <p>Creates the public Supabase PKCE authorization URL.</p>
 </article><article class="item" data-search="exchangeAuthorizationCode src/oauthStartSupport.ts Exchanges a Supabase PKCE authorization code through the public HTTP contract.">
     <h3>exchangeAuthorizationCode</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:133:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:134:1</code></p>
     <p>Exchanges a Supabase PKCE authorization code through the public HTTP contract.</p>
 </article><article class="item" data-search="bytesToBase64Url src/oauthStartSupport.ts ">
     <h3>bytesToBase64Url</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:151:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:152:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="encodeBase64Triplet src/oauthStartSupport.ts ">
     <h3>encodeBase64Triplet</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:158:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:159:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="parseAbsoluteUrl src/oauthStartSupport.ts ">
     <h3>parseAbsoluteUrl</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:173:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:174:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isPermittedRedirect src/oauthStartSupport.ts ">
     <h3>isPermittedRedirect</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:181:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:182:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="invalidRedirect src/oauthStartSupport.ts ">
     <h3>invalidRedirect</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:192:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:193:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isLocalhost src/oauthStartSupport.ts ">
     <h3>isLocalhost</h3>
-    <p class="muted"><code>src/oauthStartSupport.ts:199:1</code></p>
+    <p class="muted"><code>src/oauthStartSupport.ts:200:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

@@ -10,18 +10,19 @@
     "modulePath": "src/createSupabaseAuthAdapter.ts",
     "sourceLocation": {
       "filePath": "src/createSupabaseAuthAdapter.ts",
-      "line": 26,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "SupabaseAuthAdapter",
       "SupabaseAuthConfig"
     ],
     "signatures": [
       {
-        "label": "(config: SupabaseAuthConfig) => AuthPort",
+        "label": "(config: SupabaseAuthConfig) => SupabaseAuthAdapter",
         "parameters": [
           {
             "name": "config",
@@ -30,7 +31,7 @@
             "description": null
           }
         ],
-        "returnType": "AuthPort",
+        "returnType": "SupabaseAuthAdapter",
         "returnDescription": null
       }
     ],
@@ -60,11 +61,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }) => SupabaseOAuthProfileVerifier",
+        "label": "(input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }) => SupabaseOAuthProfileVerifier",
         "parameters": [
           {
             "name": "input",
-            "type": "{ url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; }",
+            "type": "{ anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; url: string; }",
             "required": true,
             "description": null
           }
@@ -208,11 +209,11 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(input: { provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }) => SecretStoreResult<Readonly<Record<string, string>>>",
+        "label": "(input: { payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }) => SecretStoreResult<Readonly<Record<string, string>>>",
         "parameters": [
           {
             "name": "input",
-            "type": "{ provider: AuthOAuthProviderId; payload: SecretPayload; redirectUri: string; }",
+            "type": "{ payload: SecretPayload; provider: AuthOAuthProviderId; redirectUri: string; }",
             "required": true,
             "description": null
           }
@@ -282,11 +283,11 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(input: { readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan[\"environment\"]; readonly targets: AuthOAuthSetupPlan[\"targets\"]; }) => AuthOAuthSetupPlan | null",
+        "label": "(input: { readonly environment: AuthOAuthSetupPlan[\"environment\"]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan[\"targets\"]; readonly transport: AuthOAuthTransportId; }) => AuthOAuthSetupPlan | null",
         "parameters": [
           {
             "name": "input",
-            "type": "{ readonly provider: AuthOAuthProviderId; readonly transport: AuthOAuthTransportId; readonly environment: AuthOAuthSetupPlan[\"environment\"]; readonly targets: AuthOAuthSetupPlan[\"targets\"]; }",
+            "type": "{ readonly environment: AuthOAuthSetupPlan[\"environment\"]; readonly provider: AuthOAuthProviderId; readonly targets: AuthOAuthSetupPlan[\"targets\"]; readonly transport: AuthOAuthTransportId; }",
             "required": true,
             "description": null
           }
@@ -309,7 +310,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 20,
+      "line": 21,
       "column": 14
     },
     "exportPaths": [
@@ -387,6 +388,28 @@
     "structuredRows": []
   },
   {
+    "name": "SupabaseAuthAdapter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/createSupabaseAuthAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/createSupabaseAuthAdapter.ts",
+      "line": 26,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "SupabaseAuthConfig",
     "title": null,
     "description": null,
@@ -397,7 +420,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 71,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -454,6 +477,13 @@
         "description": null
       },
       {
+        "name": "protectedClientSession",
+        "kind": "property",
+        "type": "ProtectedClientSessionLifecycleDependencies | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "storage",
         "kind": "property",
         "type": "SupabaseAuthStorage | undefined",
@@ -488,7 +518,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 93,
+      "line": 96,
       "column": 1
     },
     "exportPaths": [
@@ -510,7 +540,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 27,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -532,7 +562,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -583,7 +613,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -605,7 +635,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -617,21 +647,21 @@
       {
         "name": "getItem",
         "kind": "method",
-        "type": "(key: string) => string | Promise<string | null> | null",
+        "type": "(key: string) => null | Promise<null | string> | string",
         "required": true,
         "description": null
       },
       {
         "name": "removeItem",
         "kind": "method",
-        "type": "(key: string) => void | Promise<void>",
+        "type": "(key: string) => Promise<void> | void",
         "required": true,
         "description": null
       },
       {
         "name": "setItem",
         "kind": "method",
-        "type": "(key: string, value: string) => void | Promise<void>",
+        "type": "(key: string, value: string) => Promise<void> | void",
         "required": true,
         "description": null
       }
@@ -649,7 +679,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 55,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -709,7 +739,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 67,
+      "line": 68,
       "column": 1
     },
     "exportPaths": [
@@ -731,7 +761,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 52,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -753,7 +783,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 40,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -797,7 +827,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 46,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -819,7 +849,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 48,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -1041,7 +1071,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 105,
+      "line": 108,
       "column": 1
     },
     "exportPaths": [
@@ -1078,7 +1108,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 84,
+      "line": 87,
       "column": 1
     },
     "exportPaths": [
@@ -1122,7 +1152,7 @@
     "modulePath": "src/types.ts",
     "sourceLocation": {
       "filePath": "src/types.ts",
-      "line": 91,
+      "line": 94,
       "column": 1
     },
     "exportPaths": [
@@ -1200,11 +1230,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: { url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }) => Promise<SupabaseOAuthProfileVerificationResult>",
+        "label": "(input: { anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }) => Promise<SupabaseOAuthProfileVerificationResult>",
         "parameters": [
           {
             "name": "input",
-            "type": "{ url: string; anonKey: string; fetch: SupabaseAuthFetch; config: SupabaseAuthProfileVerificationConfig; session: AuthSession; }",
+            "type": "{ anonKey: string; config: SupabaseAuthProfileVerificationConfig; fetch: SupabaseAuthFetch; session: AuthSession; url: string; }",
             "required": true,
             "description": null
           }
