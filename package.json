@@ -59,7 +59,7 @@
   },
   "dependencies": {
     "@ankhorage/auth": "^0.4.0",
-    "@ankhorage/contracts": "^29.27.0",
+    "@ankhorage/contracts": "^29.27.1",
     "@ankhorage/store": "^0.2.0",
     "@noble/hashes": "2.5.1"
   },
