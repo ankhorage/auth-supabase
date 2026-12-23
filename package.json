@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/auth-supabase",
-  "version": "2.3.13",
+  "version": "2.3.14",
   "description": "Supabase adapter implementing the provider-neutral Ankhorage auth port.",
   "keywords": [
     "adapter",
