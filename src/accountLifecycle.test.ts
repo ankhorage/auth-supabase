@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 import {
   ACCESS_TOKEN,

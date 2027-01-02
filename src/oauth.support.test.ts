@@ -1,6 +1,7 @@
+import { expect } from 'bun:test';
+
 import { sha256 } from '@noble/hashes/sha2.js';
 import { utf8ToBytes } from '@noble/hashes/utils.js';
-import { expect } from 'bun:test';
 
 import type { AuthPort } from '@ankhorage/auth';
 

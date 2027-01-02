@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 import { createSupabaseAuthAdapter } from './createSupabaseAuthAdapter.js';
 import { createMemoryStorage, startGoogleOAuth, testFetch } from './oauth.support.test.js';
